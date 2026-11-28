@@ -267,6 +267,44 @@
     body.kids .hero .wrap { padding-block: 40px; }
     body.kids .hero h1 { font-size: clamp(44px, 7vw, 96px); max-width: 12ch; }
     body.kids main > section:last-of-type { margin-top: 24px; }
+    /* Animationen: Intro, Laufband, Einblenden beim Scrollen */
+    .intro { position: fixed; inset: 0; z-index: 200; background: var(--fg); color: var(--bg); display: grid; place-content: center; justify-items: center; gap: 20px; cursor: pointer; }
+    .intro-word { font-family: var(--serif); font-size: clamp(96px, 24vw, 230px); line-height: .9; display: flex; gap: .05em; }
+    .intro-word > span { display: block; overflow: hidden; padding-bottom: .08em; }
+    .intro-word i { display: block; font-style: normal; transform: translateY(110%); animation: rvUp .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(80ms + var(--i) * 70ms); }
+    .intro-rule { width: min(60vw, 420px); height: 2px; background: currentColor; transform: scaleX(0); animation: rvLine .7s cubic-bezier(.2,.8,.2,1) .55s forwards; }
+    .intro-sub { font-size: 13px; letter-spacing: .4em; text-transform: uppercase; opacity: 0; animation: rvFade .6s ease .75s forwards; }
+    .intro-strip { display: flex; gap: 10px; margin-top: 18px; }
+    .intro-strip img { width: clamp(52px, 12vw, 92px); aspect-ratio: 4 / 5; object-fit: cover; opacity: 0; transform: translateY(18px) scale(.92); animation: rvPop .55s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(.85s + var(--i) * 70ms); }
+    .intro.out { animation: introOut .75s cubic-bezier(.76,0,.24,1) forwards; pointer-events: none; }
+    @keyframes rvUp { to { transform: none; } }
+    @keyframes rvLine { to { transform: scaleX(1); } }
+    @keyframes rvFade { to { opacity: .8; } }
+    @keyframes rvPop { to { opacity: 1; transform: none; } }
+    @keyframes introOut { to { clip-path: inset(0 0 100% 0); } }
+    html.anim [data-hero], html.anim [data-rv] { transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+    html.anim:not(.ready) [data-hero] { opacity: 0; transform: translateY(32px); }
+    html.anim [data-rv]:not(.in) { opacity: 0; transform: translateY(28px); }
+    html.anim .product[data-rv] .img img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+    html.anim .product[data-rv]:not(.in) .img img { transform: scale(1.08); }
+
+    .ticker { background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 28px; overflow: hidden; }
+    .ticker-track { display: flex; width: max-content; animation: tick 70s linear infinite; }
+    .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+    .tk { display: grid; gap: 8px; width: 150px; margin-right: 16px; flex: none; }
+    .tk-img { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--soft); }
+    .tk-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .tk:hover .tk-img img { transform: scale(1.05); }
+    .tk-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; min-width: 0; }
+    .tk-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .tk-price { color: var(--grey); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @keyframes tick { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .intro { display: none; }
+      .ticker { overflow-x: auto; }
+      .ticker-track { animation: none; }
+    }
+
     /* Bestellung / Kasse */
     button.btn { font-family: inherit; cursor: pointer; }
     #checkout {
@@ -354,6 +392,7 @@
       body { font-size: 16px; }
       .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
       .burger { display: block; }
+      .tk { width: 120px; margin-right: 12px; }
       .kids-btn { margin-left: auto; font-size: 13px; padding: 6px 12px 6px 6px; }
       body.kids main > section:not(.contact) > .wrap { width: calc(100% - 24px); border-radius: 22px; padding-block: 40px; }
       body.kids .hero { padding-top: 70vh !important; }
@@ -381,6 +420,22 @@
   </style>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-word"><span><i style="--i:0">L</i></span><span><i style="--i:1">G</i></span><span><i style="--i:2">L</i></span><span><i style="--i:3">L</i></span></div>
+    <div class="intro-rule"></div>
+    <div class="intro-sub">Retail Shop</div>
+    <div class="intro-strip"><img src="bilder/camo-shirt-lila.jpg" alt="" style="--i:0"><img src="bilder/sneaker-bunt.jpg" alt="" style="--i:1"><img src="bilder/rugby-polo-creme.jpg" alt="" style="--i:2"><img src="bilder/cap-la-rose-schwarz.jpg" alt="" style="--i:3"><img src="bilder/jogginghose-flower-hellgrau.jpg" alt="" style="--i:4"></div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement, intro = document.getElementById("intro"), seen = false;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try { seen = sessionStorage.getItem("lgll-intro") === "1"; } catch (e) {}
+      if (!reduce) root.classList.add("anim");
+      if (seen || reduce) { intro.parentNode.removeChild(intro); }
+      else { try { sessionStorage.setItem("lgll-intro", "1"); } catch (e) {} }
+    })();
+  </script>
   <div class="kids-bg" aria-hidden="true"></div>
 
   <header>
@@ -413,6 +468,9 @@
         </div>
       </div>
     </section>
+
+    <!-- LAUFBAND -->
+    <div class="ticker" aria-label="Produkte im Überblick"><div class="ticker-track" id="ticker"></div></div>
 
     <!-- ÜBER UNS -->
     <section id="ueber-uns">
@@ -889,23 +947,29 @@
         return n ? `<button type="button" class="filter" data-kat="${id}" aria-pressed="false">${label}<span class="count">${n}</span></button>` : "";
       }).join("");
     }
-    function zeigeKategorie(kat) {
+    function zeigeKategorie(kat, anim) {
       if (!KATS.some(([id]) => id === kat)) kat = "alle";
       filterBox.querySelectorAll(".filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kat === kat)));
       box.querySelectorAll(".product").forEach(card => {
         card.hidden = !passt(produkte[card.dataset.i], kat);
       });
+      if (anim && document.documentElement.classList.contains("anim")) {
+        const vis = [...box.querySelectorAll(".product:not([hidden])")];
+        vis.forEach(c => c.classList.remove("in"));
+        void box.offsetWidth;
+        requestAnimationFrame(() => vis.forEach((c, i) => { c.style.setProperty("--d", Math.min(i, 6) * 70 + "ms"); c.classList.add("in"); }));
+      }
     }
     filterBox.addEventListener("click", e => {
       const b = e.target.closest(".filter"); if (!b) return;
-      zeigeKategorie(b.dataset.kat);
+      zeigeKategorie(b.dataset.kat, true);
       try { history.replaceState(null, "", b.dataset.kat === "alle" ? "#produkte" : "#" + b.dataset.kat); } catch (_) {}
     });
     function vonHash(scroll) {
       const h0 = location.hash.slice(1);
       const h = h0 === "caps" ? "accessoires" : h0;
       if (["schuhe", "shirts", "hosen", "accessoires"].includes(h)) {
-        zeigeKategorie(h);
+        zeigeKategorie(h, scroll);
         if (scroll) document.getElementById("produkte").scrollIntoView({ behavior: "smooth" });
       } else if (!h || h === "produkte") zeigeKategorie("alle");
     }
@@ -942,6 +1006,43 @@
       document.getElementById("produkte").scrollIntoView({ behavior: "smooth" });
     });
     if (location.hash === "#kinder") setzeKinderwelt(true);
+
+    // ---------- Animationen ----------
+    (function () {
+      const root = document.documentElement;
+      const tk = document.getElementById("ticker");
+      if (tk && produkte.length) {
+        const tile = (p, dup) => `<a class="tk" href="#produkte"${dup ? ' tabindex="-1" aria-hidden="true"' : ""}><span class="tk-img"><img src="${esc(p.bild)}" alt="" loading="lazy"></span><span class="tk-row"><span class="tk-name">${esc(p.name)}</span><span class="tk-price">${esc(p.preis)}</span></span></a>`;
+        tk.innerHTML = produkte.map(p => tile(p, false)).join("") + produkte.map(p => tile(p, true)).join("");
+      }
+      if (!root.classList.contains("anim")) return;
+      document.querySelectorAll(".hero .eyebrow, .hero h1, .hero-bottom > *").forEach((el, i) => {
+        el.setAttribute("data-hero", ""); el.style.setProperty("--d", (i * 130) + "ms");
+      });
+      const groups = [".section-head", ".about-body > p", ".fact", ".range-list li", ".filters", ".product", ".contact-grid > div", "footer .wrap > *"];
+      const els = [];
+      groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
+        const sib = [...el.parentElement.children].filter(c => c.matches(sel));
+        const i = sib.indexOf(el);
+        el.style.setProperty("--d", (sel === ".product" ? (i % 2) * 110 : Math.min(i, 5) * 90) + "ms");
+        el.setAttribute("data-rv", "");
+        els.push(el);
+      }));
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+        els.forEach(el => io.observe(el));
+      } else els.forEach(el => el.classList.add("in"));
+      const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
+      const intro = document.getElementById("intro");
+      if (intro) {
+        let done = false;
+        const finish = () => { if (done) return; done = true; intro.classList.add("out"); ready(); setTimeout(() => intro.remove(), 800); };
+        setTimeout(finish, 2000);
+        intro.addEventListener("click", finish);
+      } else ready();
+    })();
 
     // Handy-Menü
     const burger = document.querySelector(".burger");
