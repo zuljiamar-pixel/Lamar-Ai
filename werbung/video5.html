@@ -12,6 +12,8 @@
   @font-face { font-family: "IS"; src: url(fonts/InstrumentSerif-Regular.ttf); }
   @font-face { font-family: "ISI"; font-style: italic; src: url(fonts/InstrumentSerif-Italic.ttf); }
   @font-face { font-family: "SM"; font-weight: 700; src: url(fonts/SpaceMono-Bold.ttf); }
+  @font-face { font-family: "MetalMania"; src: url(fonts/MetalMania-Regular.ttf); }
+  @font-face { font-family: "Fraktur"; src: url(fonts/UnifrakturMaguntia-Book.ttf); }
   :root { --k: #0b0b0b; --w: #ffffff; --r: #d52b1e; --emoji: "Noto Color Emoji"; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--k); font-family: "HG", var(--emoji), sans-serif; }
@@ -184,45 +186,85 @@
   // ---------- Leo (SVG) ----------
   const SKIN = "#e3b08a", HAIR = "#3b2a20";
   function leo(neu) {
-    const camo = `<pattern id="camoB" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#b9a7d8"/>
-      <path d="M5 10 q20 -12 32 4 q8 14 -10 18 q-24 4 -22 -22z" fill="#5b3f8c"/><path d="M50 40 q22 -6 30 10 q4 16 -16 14 q-20 -2 -14 -24z" fill="#7a5fb0"/>
-      <path d="M10 60 q14 -6 22 6 q6 12 -8 14 q-18 0 -14 -20z" fill="#3e2a63"/><path d="M58 2 q14 0 18 10 q-6 10 -18 4z" fill="#3e2a63"/></pattern>`;
+    const camo = `<pattern id="camoB" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="#a993cf"/>
+      <path d="M-4 18 q18 -16 36 -6 q14 10 30 2 q12 8 4 22 q-16 14 -34 6 q-14 10 -30 2 q-12 -14 -6 -26z" fill="#6e53a3"/>
+      <path d="M58 2 q20 -8 34 6 q16 2 22 14 q-6 14 -24 10 q-18 6 -28 -6 q-12 -12 -4 -24z" fill="#3f2a66"/>
+      <path d="M70 46 q16 -10 30 2 q14 4 18 18 q-10 16 -28 12 q-16 8 -24 -6 q-6 -16 4 -26z" fill="#e9e3f4"/>
+      <path d="M8 58 q14 -12 30 -2 q16 -2 22 12 q2 16 -16 20 q-18 8 -30 -4 q-14 -12 -6 -26z" fill="#3f2a66"/>
+      <path d="M30 90 q18 -10 34 0 q14 -4 22 8 q0 14 -18 18 q-20 4 -32 -6 q-12 -8 -6 -20z" fill="#6e53a3"/>
+      <path d="M92 92 q12 -6 22 4 q8 10 0 18 q-14 6 -24 -2 q-6 -10 2 -20z" fill="#e9e3f4"/>
+      <path d="M40 40 q10 -6 18 2 q6 8 -2 14 q-10 4 -16 -4 q-4 -6 0 -12z" fill="#e9e3f4"/></pattern>
+      <pattern id="camoP" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#b9a7dc"/>
+      <path d="M2 6 q8 -6 14 0 q6 6 -2 10 q-10 2 -12 -10z" fill="#5b3f8c"/><path d="M22 20 q8 -4 14 2 q4 8 -6 10 q-10 0 -8 -12z" fill="#3f2a66"/>
+      <path d="M6 26 q6 -4 10 2 q2 6 -6 6 q-6 -2 -4 -8z" fill="#f4f0fa"/></pattern>
+      <clipPath id="legsB"><path d="M110 478 L198 478 L196 774 L94 774 Z M202 478 L290 478 L306 774 L204 774 Z"/></clipPath>`;
     const defs = neu ? `<defs>${camo}</defs>` : "";
     // Arme
     const sleeve = neu ? "url(#camoB)" : "#8f8f88";
     const arm = (side) => {
       const x = side < 0 ? 78 : 276, rot = side < 0 ? 7 : -7, hx = side < 0 ? 92 : 308;
       return neu
-        ? `<g transform="rotate(${rot} ${side < 0 ? 112 : 288} 262)"><rect x="${x}" y="250" width="46" height="232" rx="23" fill="${sleeve}"/><rect x="${x}" y="462" width="46" height="18" fill="#5b3f8c"/><circle cx="${hx + (side < 0 ? 9 : -9)}" cy="500" r="22" fill="${SKIN}"/></g>`
+        ? `<g transform="rotate(${rot} ${side < 0 ? 112 : 288} 262)"><rect x="${x}" y="250" width="46" height="232" rx="23" fill="${sleeve}"/><rect x="${x}" y="458" width="46" height="22" rx="6" fill="#3f2a66"/><path d="M${x} 464 h46 M${x} 472 h46" stroke="#5b3f8c" stroke-width="2"/><circle cx="${hx + (side < 0 ? 9 : -9)}" cy="500" r="22" fill="${SKIN}"/></g>`
         : `<g transform="rotate(${rot} ${side < 0 ? 112 : 288} 262)"><rect x="${x + 3}" y="380" width="40" height="110" rx="20" fill="${SKIN}"/><rect x="${x - 6}" y="250" width="58" height="160" rx="26" fill="${sleeve}"/><circle cx="${hx + (side < 0 ? 9 : -9)}" cy="505" r="22" fill="${SKIN}"/></g>`;
     };
     const shirt = neu
-      ? `<path d="M116 250 Q200 230 284 250 L292 486 Q200 500 108 486 Z" fill="#fbfbfb"/>
-         <path d="M116 250 L150 238 L166 300 L120 330 Z" fill="url(#camoB)"/><path d="M284 250 L250 238 L234 300 L280 330 Z" fill="url(#camoB)"/>
-         <path d="M168 238 Q200 262 232 238" stroke="#5b3f8c" stroke-width="12" fill="none" stroke-linecap="round"/>
-         <path d="M168 330 q32 -40 64 0 q10 40 -14 66 q-18 16 -36 0 q-24 -26 -14 -66z" fill="#7a5fb0" opacity=".85"/><path d="M180 345 q20 -18 40 0 q-4 24 -20 30 q-16 -6 -20 -30z" fill="#3e2a63" opacity=".9"/>`
+      ? `<path d="M116 250 Q200 232 284 250 L292 486 Q200 500 108 486 Z" fill="#fbfbfb"/>
+         <path d="M116 250 L168 238 L126 332 L110 318 Z" fill="url(#camoB)"/><path d="M284 250 L232 238 L274 332 L290 318 Z" fill="url(#camoB)"/>
+         <path d="M168 238 L126 332 M232 238 L274 332" stroke="#3f2a66" stroke-width="2" opacity=".5"/>
+         <path d="M166 237 Q200 266 234 237" stroke="#3f2a66" stroke-width="13" fill="none" stroke-linecap="round"/>
+         <path d="M110 480 Q200 494 290 480" stroke="#e6e6e6" stroke-width="5" fill="none"/>
+         <g stroke="#3f2a66" stroke-width="1.6" stroke-linejoin="round">
+           <path d="M164 440 q36 -22 72 0 l8 30 h-88z" fill="url(#camoP)"/>
+           <path d="M188 404 h24 v26 q-12 8 -24 0z" fill="#fff"/>
+           <ellipse cx="200" cy="384" rx="21" ry="24" fill="#fff"/>
+           <path d="M160 366 q40 -56 80 0 q4 10 -2 14 q-38 -8 -76 0 q-6 -4 -2 -14z" fill="url(#camoP)"/>
+           <path d="M174 372 q8 -4 12 4 l-2 22 q-8 2 -12 -4z M226 372 q-8 -4 -12 4 l2 22 q8 2 12 -4z" fill="#fff"/>
+           <path d="M178 376 v14 M182 375 v16 M218 375 v16 M222 376 v14" stroke-width="1.2"/>
+           <path d="M192 404 q8 6 16 0 q-8 6 -16 0z" fill="#3f2a66"/>
+           <path d="M128 392 l10 -10 l2 -12 l8 8 l12 -6 l-2 12 l12 6 l-12 6 l2 12 l-10 -6 l-8 10 l-2 -12z" fill="#fff"/>
+         </g>
+         <text x="148" y="397" font-family="HG" font-weight="600" font-size="11" fill="#3f2a66" text-anchor="middle" transform="rotate(-18 148 394)">HELLO</text>`
       : `<path d="M106 252 Q200 226 294 252 L306 540 Q200 562 94 540 Z" fill="#a3a39b"/>
          <path d="M170 238 Q200 256 230 238" stroke="#8a8a83" stroke-width="10" fill="none"/>
          <ellipse cx="236" cy="350" rx="22" ry="17" fill="#7c6a50" opacity=".5"/><rect x="138" y="456" width="40" height="34" rx="5" fill="#8b8b84" transform="rotate(-6 158 473)"/>
          <path d="M140 460 l36 26 M176 458 l-34 30" stroke="#6f6f69" stroke-width="3"/>`;
     const legs = neu
-      ? `<path d="M110 478 L198 478 L196 774 L94 774 Z" fill="#151515"/><path d="M202 478 L290 478 L306 774 L204 774 Z" fill="#151515"/>
-         <path d="M120 540 l20 40 l-14 30 l26 20 M150 520 l10 60 l18 -24 M118 660 q20 -20 40 0 q-10 30 -30 40" stroke="#f2f2f2" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-         <path d="M230 530 l18 46 l-20 22 l30 18 M262 520 l-8 50 l20 -10 M232 680 q24 -18 46 6 q-14 26 -36 30" stroke="#f2f2f2" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      ? `<path d="M110 478 L198 478 L196 774 L94 774 Z" fill="#141414"/><path d="M202 478 L290 478 L306 774 L204 774 Z" fill="#141414"/>
+         <rect x="108" y="476" width="184" height="16" fill="#1d1d1d"/>
+         <g clip-path="url(#legsB)">
+           <text x="200" y="566" text-anchor="middle" font-family="MetalMania" font-size="58" fill="#f4f4f4" textLength="212" lengthAdjust="spacingAndGlyphs">Extraordinary</text>
+           <path d="M104 540 l-8 -22 M128 534 l-4 -26 M296 540 l8 -22 M272 532 l4 -26 M150 576 l-2 22 M250 576 l2 22 M200 578 l0 16" stroke="#f4f4f4" stroke-width="3" stroke-linecap="round"/>
+           <g fill="#d8d8d8"><rect x="116" y="604" width="52" height="4"/><rect x="116" y="613" width="46" height="4"/><rect x="116" y="622" width="54" height="4"/><rect x="116" y="631" width="40" height="4"/></g>
+         </g>
+         <path d="M198 478 L196 774 M202 478 L204 774" stroke="#000" stroke-width="2"/>`
       : `<rect x="132" y="530" width="66" height="176" fill="#c9b58c"/><rect x="202" y="530" width="66" height="176" fill="#c9b58c"/>
          <rect x="134" y="704" width="60" height="34" fill="#f4f4f0"/><rect x="206" y="704" width="60" height="34" fill="#f4f4f0"/>
          <rect x="136" y="704" width="56" height="6" fill="#d33" opacity=".6"/><rect x="208" y="704" width="56" height="6" fill="#36c" opacity=".6"/>`;
     const shoes = neu
-      ? `<g><rect x="80" y="760" width="124" height="48" rx="20" fill="#ffffff"/><rect x="92" y="764" width="62" height="24" rx="10" fill="#2f5fd0"/><rect x="150" y="772" width="44" height="14" rx="7" fill="#f2b632"/><rect x="80" y="796" width="124" height="14" rx="7" fill="#e7e7e7"/><rect x="184" y="764" width="20" height="30" rx="8" fill="#d8253a"/></g>
-         <g><rect x="196" y="760" width="124" height="48" rx="20" fill="#ffffff"/><rect x="246" y="764" width="62" height="24" rx="10" fill="#2f5fd0"/><rect x="206" y="772" width="44" height="14" rx="7" fill="#f2b632"/><rect x="196" y="796" width="124" height="14" rx="7" fill="#e7e7e7"/><rect x="196" y="764" width="20" height="30" rx="8" fill="#d8253a"/></g>`
+      ? `${[[78, 1], [198, -1]].map(([x, d]) => `<g>
+           <rect x="${x}" y="788" width="126" height="22" rx="10" fill="#bfc3c7"/><rect x="${x}" y="798" width="126" height="12" rx="6" fill="#9ea3a8"/>
+           <path d="M${x + 6} 790 q2 -28 30 -34 h56 q28 4 32 34z" fill="#f1ece0"/>
+           <path d="M${x + 6} 790 q2 -20 22 -26 h20 v26z" fill="#2c56c8"/><path d="M${x + 120} 790 q-2 -20 -18 -26 h-22 v26z" fill="#2c56c8"/>
+           <path d="M${x + 48} 790 v-18 h30 v18z" fill="#f2b632"/><path d="M${x + 52} 780 h22" stroke="#e58a1f" stroke-width="4"/>
+           <path d="M${d > 0 ? x + 110 : x + 4} 768 q8 4 10 22 h-10z" fill="#d8253a"/>
+           <g stroke="#ffffff" stroke-width="7" stroke-linecap="round"><path d="M${x + 44} 762 h38 M${x + 44} 771 h38"/></g>
+           <path d="M${x + 44} 762 h38 M${x + 44} 771 h38" stroke="#d9d9d9" stroke-width="1.5"/>
+         </g>`).join("")}`
       : `<path d="M118 736 L198 736 L200 768 L106 768 Q104 748 118 736z" fill="#6b4f3a"/><path d="M202 736 L282 736 Q296 748 294 768 L200 768z" fill="#6b4f3a"/>
          <path d="M120 752 l20 4 M240 754 l22 -2" stroke="#4e3a2a" stroke-width="4"/>`;
     const hair = neu
       ? `<path d="M134 150 q-6 -40 20 -62 L246 88 q26 22 20 62 q-10 -24 -24 -30 L160 120 q-14 6 -26 30z" fill="${HAIR}"/>`
       : `<path d="M132 152 q-14 -70 40 -90 q10 -16 30 -8 q20 -14 40 2 q50 10 44 96 q-10 -30 -22 -40 l-6 18 l-14 -26 l-12 20 l-12 -24 l-14 20 l-10 -22 l-14 24 l-12 -18 q-22 14 -38 48z" fill="${HAIR}"/>`;
     const cap = neu
-      ? `<path d="M128 124 Q132 52 200 50 Q268 52 272 124 Z" fill="#0b0b0b"/><path d="M118 126 Q200 106 300 128 L304 142 Q200 122 116 140 Z" fill="#111"/>
-         <circle cx="222" cy="92" r="11" fill="#c8102e"/><path d="M212 104 q8 10 18 22" stroke="#e8e8e8" stroke-width="3" fill="none"/><text x="150" y="104" font-family="serif" font-size="26" fill="#fff" font-weight="700">LA</text>`
+      ? `<path d="M126 128 Q128 50 200 48 Q272 50 274 128 Z" fill="#0d0d0d"/>
+         <path d="M200 48 V128 M162 56 Q150 90 152 128 M238 56 Q250 90 248 128" stroke="#222" stroke-width="2" fill="none"/>
+         <circle cx="200" cy="50" r="5" fill="#1a1a1a"/>
+         <path d="M112 128 Q200 116 296 128 L298 146 Q200 134 110 146 Z" fill="#141414"/>
+         <ellipse cx="160" cy="138" rx="14" ry="4.5" fill="#bfc4c9"/><ellipse cx="160" cy="138" rx="9" ry="2.6" fill="#8d9399"/>
+         <text x="158" y="114" font-family="Fraktur" font-size="40" fill="#ffffff" text-anchor="middle">LA</text>
+         <path d="M214 120 Q222 108 232 98" stroke="#f0f0f0" stroke-width="2.5" fill="none"/>
+         <path d="M216 114 q-10 -2 -10 6 q8 2 10 -6z M224 106 q8 -6 12 0 q-6 6 -12 0z" fill="#f0f0f0"/>
+         <g transform="translate(236 90)"><circle r="11" fill="#c8102e"/><path d="M-8 -2 q8 -10 16 0 q-8 10 -16 0z" fill="#e0263f"/><path d="M-4 -1 q4 -5 8 0 q-4 5 -8 0z" fill="#8f0b20"/><path d="M-10 4 q10 8 20 0" stroke="#8f0b20" stroke-width="1.5" fill="none"/></g>`
       : "";
     const face = neu
       ? `<ellipse cx="176" cy="156" rx="6.5" ry="8" fill="#2b211b"/><ellipse cx="224" cy="156" rx="6.5" ry="8" fill="#2b211b"/>
@@ -355,7 +397,7 @@
   window.ready = Promise.all([
     document.fonts.ready,
     ...[...document.images].map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })),
-  ]).then(() => Promise.all(["HG", "IS", "ISI", "SM"].map(f => document.fonts.load(`80px ${f}`)))).then(() => render(0));
+  ]).then(() => Promise.all(["HG", "IS", "ISI", "SM", "MetalMania", "Fraktur"].map(f => document.fonts.load(`80px ${f}`)))).then(() => render(0));
 </script>
 </body>
 </html>
