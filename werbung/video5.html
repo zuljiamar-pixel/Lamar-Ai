@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Retail Shop LGLL – Werbevideo 5 (Leos Geschichte)</title>
+<style>
+  /* Werbevideo 5: kurze animierte Geschichte, 1080×1920, 24 s.
+     Leo wird wegen seiner Kleider ausgelacht → findet retailshoplgll.ch → bestellt → ist der Coolste.
+     Flache Illustration (SVG), TikTok-Untertitel, echte Produktfotos und Website-Screenshots. */
+  @font-face { font-family: "HG"; font-weight: 500; src: url(fonts/HankenGrotesk-500.ttf); }
+  @font-face { font-family: "HG"; font-weight: 600; src: url(fonts/HankenGrotesk-600.ttf); }
+  @font-face { font-family: "IS"; src: url(fonts/InstrumentSerif-Regular.ttf); }
+  @font-face { font-family: "ISI"; font-style: italic; src: url(fonts/InstrumentSerif-Italic.ttf); }
+  @font-face { font-family: "SM"; font-weight: 700; src: url(fonts/SpaceMono-Bold.ttf); }
+  :root { --k: #0b0b0b; --w: #ffffff; --r: #d52b1e; --emoji: "Noto Color Emoji"; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--k); font-family: "HG", var(--emoji), sans-serif; }
+  .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+  .bgsvg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+  /* Untertitel im TikTok-Stil */
+  .cap { position: absolute; left: 0; right: 0; top: 200px; z-index: 30; display: flex; justify-content: center; pointer-events: none; }
+  .cap span { position: absolute; top: 0; max-width: 900px; text-align: center; font-weight: 600; font-size: 56px; line-height: 1.12; color: var(--k); background: var(--w);
+              padding: 14px 26px 18px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.18); opacity: 0; }
+
+  /* Leo */
+  .leo { position: absolute; left: 50%; bottom: 210px; width: 470px; margin-left: -235px; transform-origin: 50% 100%; z-index: 5; }
+  .leo svg { width: 470px; height: auto; display: block; overflow: visible; }
+  .shadow { position: absolute; left: 50%; bottom: 190px; width: 380px; height: 46px; margin-left: -190px; border-radius: 50%; background: rgba(0,0,0,.18); filter: blur(6px); z-index: 4; }
+
+  /* Sprechblasen */
+  .bub { position: absolute; z-index: 20; max-width: 470px; font-weight: 600; font-size: 42px; line-height: 1.15; color: var(--k); background: var(--w);
+         padding: 20px 28px 24px; border-radius: 30px; box-shadow: 0 14px 34px rgba(0,0,0,.2); opacity: 0; transform-origin: 50% 100%; white-space: nowrap; }
+  .bub::after { content: ""; position: absolute; bottom: -18px; width: 36px; height: 36px; background: inherit; transform: rotate(45deg); border-radius: 6px; }
+  .bub.l::after { left: 50px; } .bub.r::after { right: 50px; }
+  .bub.hot { background: var(--r); color: var(--w); }
+
+  /* Handy */
+  .phone { position: absolute; left: 50%; top: 430px; width: 560px; height: 1180px; margin-left: -280px; border-radius: 80px; background: #111; padding: 20px;
+           box-shadow: 0 0 0 3px #2c2c2c, 0 0 160px rgba(140,180,255,.35), 0 40px 100px rgba(0,0,0,.6); z-index: 6; }
+  .screen { position: relative; width: 520px; height: 1140px; border-radius: 62px; overflow: hidden; background: #fff; }
+  .screen img.sc { position: absolute; left: 0; top: 0; width: 520px; display: none; }
+  .island { position: absolute; left: 50%; top: 26px; width: 150px; height: 44px; margin-left: -75px; border-radius: 22px; background: #000; z-index: 9; }
+  .hand { position: absolute; z-index: 7; width: 170px; height: 300px; border-radius: 90px 90px 70px 70px; background: #e3b08a; }
+  .tap { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: rgba(213,43,30,.35); border: 5px solid rgba(213,43,30,.9); z-index: 8; opacity: 0; }
+  .paid { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; opacity: 0; background: rgba(255,255,255,.8); }
+  .paid .badge { width: 250px; height: 250px; border-radius: 50%; background: #1f9d55; display: grid; place-items: center; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+  .paid svg { width: 130px; height: 130px; }
+  .paid .txt { position: absolute; top: calc(50% + 160px); font-weight: 600; font-size: 40px; color: var(--k); background: var(--w); padding: 8px 20px; border-radius: 10px; }
+
+  /* Paket */
+  .box { position: absolute; left: 50%; top: 1180px; width: 560px; height: 420px; margin-left: -280px; z-index: 6; }
+  .box .front { position: absolute; inset: 0; background: #c9a273; border-radius: 10px; box-shadow: inset 0 -30px 0 rgba(0,0,0,.08), 0 40px 80px rgba(0,0,0,.25); }
+  .box .tape { position: absolute; left: 50%; top: 0; bottom: 0; width: 120px; margin-left: -60px; background: #111; display: grid; place-items: center; }
+  .box .tape b { font-family: "IS"; font-weight: 400; font-size: 54px; color: #fff; writing-mode: vertical-rl; letter-spacing: .1em; }
+  .box .flap { position: absolute; top: -8px; width: 280px; height: 70px; background: #b8915f; }
+  .box .fl { left: 0; transform-origin: 0 100%; border-radius: 10px 0 0 0; }
+  .box .fr { right: 0; transform-origin: 100% 100%; border-radius: 0 10px 0 0; }
+  .item { position: absolute; left: 50%; top: 1200px; width: 250px; height: 312px; margin-left: -125px; z-index: 5; background: #fff; padding: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.25); opacity: 0; }
+  .item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .item .p { position: absolute; left: 10px; bottom: -22px; background: var(--k); color: var(--w); font-family: "SM"; font-weight: 700; font-size: 24px; padding: 6px 12px; }
+
+  /* Schwebende Emojis */
+  .fly { position: absolute; z-index: 18; font-size: 80px; font-family: var(--emoji); opacity: 0; }
+  .spark { position: absolute; z-index: 19; width: 60px; height: 60px; opacity: 0; }
+
+  /* Schluss */
+  #end { background: var(--k); color: var(--w); }
+  #end .l1, #end .l2 { position: absolute; left: 0; right: 0; text-align: center; font-family: "IS"; font-size: 150px; line-height: 1; }
+  #end .l1 { top: 470px; } #end .l2 { top: 630px; font-family: "ISI"; font-style: italic; font-size: 118px; }
+  #end .url { position: absolute; left: 50%; top: 900px; transform: translateX(-50%); background: var(--w); color: var(--k); font-weight: 600; font-size: 74px; padding: 22px 44px 28px; white-space: nowrap; }
+  #end .chips { position: absolute; left: 0; right: 0; top: 1110px; display: flex; justify-content: center; gap: 16px; }
+  #end .chips span { font-family: "SM"; font-weight: 700; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; border: 3px solid var(--w); padding: 14px 22px; }
+  #end .chips span.red { background: var(--r); border-color: var(--r); }
+  #end .thumbs { position: absolute; left: 0; right: 0; top: 1310px; display: flex; justify-content: center; gap: 18px; }
+  #end .thumbs img { width: 170px; height: 212px; object-fit: cover; }
+  .mask { overflow: hidden; display: block; }
+  .mask > span { display: block; }
+  #fade { position: absolute; inset: 0; background: var(--k); opacity: 0; z-index: 90; }
+</style>
+</head>
+<body>
+
+<!-- 1 Flur: Leo wird ausgelacht -->
+<section class="scene" id="s1">
+  <svg class="bgsvg" id="hall1"></svg>
+  <div class="shadow"></div>
+  <div class="leo" id="leoA"></div>
+  <div class="bub l" style="left:60px;top:470px">😂 Was trägst du da?</div>
+  <div class="bub r" style="left:520px;top:640px">Vom Opa geklaut? 🤣</div>
+  <div class="bub l" style="left:40px;top:930px">HAHAHA</div>
+  <div class="bub r" style="left:470px;top:1110px">Lol, die Schuhe 💀</div>
+  <div class="cap"><span>Das ist Leo.</span><span>Jeden Tag lachen alle<br>über seine Kleider.</span></div>
+</section>
+
+<!-- 2 Abends: findet die Website -->
+<section class="scene" id="s2">
+  <svg class="bgsvg" id="room"></svg>
+  <div class="phone" id="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <img class="sc" id="sc1" src="screens/01-start.jpg" alt="">
+      <img class="sc" id="sc2" src="screens/03-produkte.jpg" alt="">
+      <img class="sc" id="sc3" src="screens/10-kasse-voll.jpg" alt="">
+      <div class="paid" id="paid"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="check" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div class="txt">Bezahlt mit TWINT</div></div>
+      <div class="tap" id="tap"></div>
+    </div>
+  </div>
+  <div class="hand" style="left:170px;top:1300px;transform:rotate(18deg)"></div>
+  <div class="hand" style="left:740px;top:1300px;transform:rotate(-18deg)"></div>
+  <div class="cap"><span>Eines Abends findet er<br>retailshoplgll.ch</span><span>Ein paar Klicks.<br>Bezahlt mit TWINT.</span></div>
+</section>
+
+<!-- 3 Paket -->
+<section class="scene" id="s3" style="background:#efede8">
+  <div class="item" data-x="-290" data-y="-430" data-r="-10"><img src="../website/bilder/camo-shirt-lila.jpg" alt=""><span class="p">CHF 18.–</span></div>
+  <div class="item" data-x="290" data-y="-430" data-r="9"><img src="../website/bilder/hose-extraordinary-kinder.jpg" alt=""><span class="p">CHF 10.–</span></div>
+  <div class="item" data-x="-140" data-y="-720" data-r="-5"><img src="../website/bilder/cap-la-rose-schwarz.jpg" alt=""><span class="p">CHF 8.–</span></div>
+  <div class="item" data-x="150" data-y="-730" data-r="6"><img src="../website/bilder/sneaker-bunt.jpg" alt=""><span class="p">CHF 30.–</span></div>
+  <div class="box" id="box"><div class="flap fl"></div><div class="flap fr"></div><div class="front"><div class="tape"><b>LGLL</b></div></div></div>
+  <div class="cap"><span>Ein paar Tage später …</span></div>
+</section>
+
+<!-- 4 Flur: Leo ist der Coolste -->
+<section class="scene" id="s4">
+  <svg class="bgsvg" id="hall2"></svg>
+  <div class="shadow" id="shadowB"></div>
+  <div class="leo" id="leoB"></div>
+  <div class="bub hot l" style="left:50px;top:470px">Wo hast du das her?! 🔥</div>
+  <div class="bub r" style="left:560px;top:650px">Bro, so clean 😮</div>
+  <div class="bub l" style="left:40px;top:940px">Krass, die Schuhe! 👟</div>
+  <div class="bub hot r" style="left:520px;top:1120px">Ich will das auch 😍</div>
+  <div id="flies"></div>
+  <div id="sparks"></div>
+  <div class="cap"><span>Montag.</span><span>Neuer Look. 😎</span></div>
+</section>
+
+<!-- 5 Schluss -->
+<section class="scene" id="end">
+  <div class="l1"><span class="mask"><span>Neuer Look.</span></span></div>
+  <div class="l2"><span class="mask"><span>Neues Selbstvertrauen.</span></span></div>
+  <div class="url" id="url">retailshoplgll.ch</div>
+  <div class="chips" id="chips"><span>Ab CHF 5.–</span><span class="red">Nur Schweiz</span><span>Nur TWINT</span></div>
+  <div class="thumbs" id="thumbs">
+    <img src="../website/bilder/camo-shirt-lila.jpg" alt=""><img src="../website/bilder/sneaker-bunt.jpg" alt=""><img src="../website/bilder/rugby-polo-creme.jpg" alt=""><img src="../website/bilder/cap-la-rose-schwarz.jpg" alt="">
+  </div>
+</section>
+
+<div id="fade"></div>
+
+<script>
+  const FPS = 30, DURATION = 24;
+  const T = { s1: 0, s2: 5.0, s3: 11.0, s4: 14.2, end: 20.2 };
+  const ORDER = ["s1", "s2", "s3", "s4", "end"];
+
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const eOut = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  const eInOut = x => x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2;
+  const eBack = x => { const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // ---------- Hintergründe ----------
+  function hallway(id) {
+    let s = `<rect width="1080" height="1920" fill="#e9e6df"/><rect y="0" width="1080" height="70" fill="#d9d5cc"/>`;
+    s += `<rect x="140" y="110" width="800" height="22" rx="11" fill="#fffbe9"/>`;
+    for (let i = 0; i < 7; i++) {
+      const x = -60 + i * 180;
+      s += `<rect x="${x}" y="430" width="170" height="830" rx="6" fill="${i % 2 ? '#8e9cab' : '#97a5b3'}"/>`;
+      for (let v = 0; v < 4; v++) s += `<rect x="${x + 45}" y="${480 + v * 22}" width="80" height="8" rx="4" fill="#6f7d8c"/>`;
+      s += `<rect x="${x + 135}" y="800" width="12" height="70" rx="6" fill="#5f6b78"/>`;
+    }
+    s += `<rect y="1250" width="1080" height="670" fill="#cfc8bb"/><rect y="1250" width="1080" height="14" fill="#b9b1a3"/>`;
+    for (let i = 0; i < 6; i++) s += `<rect x="${i * 200 - 40}" y="1264" width="6" height="656" fill="#c4bcaf" transform="skewX(${(i - 2.5) * -9})"/>`;
+    document.getElementById(id).innerHTML = s;
+  }
+  hallway("hall1"); hallway("hall2");
+  $("#room").innerHTML = `<rect width="1080" height="1920" fill="#161c2a"/>
+    <rect x="620" y="160" width="360" height="460" rx="10" fill="#22304a"/><rect x="640" y="180" width="320" height="420" fill="#2c3d5e"/>
+    <circle cx="880" cy="280" r="46" fill="#f4efd9"/><circle cx="866" cy="270" r="46" fill="#2c3d5e"/>
+    <rect x="796" y="180" width="8" height="420" fill="#22304a"/><rect x="640" y="386" width="320" height="8" fill="#22304a"/>
+    <rect y="1500" width="1080" height="420" fill="#1d2536"/><rect x="0" y="1460" width="1080" height="60" rx="20" fill="#2a3550"/>`;
+
+  // ---------- Leo (SVG) ----------
+  const SKIN = "#e3b08a", HAIR = "#3b2a20";
+  function leo(neu) {
+    const camo = `<pattern id="camoB" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#b9a7d8"/>
+      <path d="M5 10 q20 -12 32 4 q8 14 -10 18 q-24 4 -22 -22z" fill="#5b3f8c"/><path d="M50 40 q22 -6 30 10 q4 16 -16 14 q-20 -2 -14 -24z" fill="#7a5fb0"/>
+      <path d="M10 60 q14 -6 22 6 q6 12 -8 14 q-18 0 -14 -20z" fill="#3e2a63"/><path d="M58 2 q14 0 18 10 q-6 10 -18 4z" fill="#3e2a63"/></pattern>`;
+    const defs = neu ? `<defs>${camo}</defs>` : "";
+    // Arme
+    const sleeve = neu ? "url(#camoB)" : "#8f8f88";
+    const arm = (side) => {
+      const x = side < 0 ? 78 : 276, rot = side < 0 ? 7 : -7, hx = side < 0 ? 92 : 308;
+      return neu
+        ? `<g transform="rotate(${rot} ${side < 0 ? 112 : 288} 262)"><rect x="${x}" y="250" width="46" height="232" rx="23" fill="${sleeve}"/><rect x="${x}" y="462" width="46" height="18" fill="#5b3f8c"/><circle cx="${hx + (side < 0 ? 9 : -9)}" cy="500" r="22" fill="${SKIN}"/></g>`
+        : `<g transform="rotate(${rot} ${side < 0 ? 112 : 288} 262)"><rect x="${x + 3}" y="380" width="40" height="110" rx="20" fill="${SKIN}"/><rect x="${x - 6}" y="250" width="58" height="160" rx="26" fill="${sleeve}"/><circle cx="${hx + (side < 0 ? 9 : -9)}" cy="505" r="22" fill="${SKIN}"/></g>`;
+    };
+    const shirt = neu
+      ? `<path d="M116 250 Q200 230 284 250 L292 486 Q200 500 108 486 Z" fill="#fbfbfb"/>
+         <path d="M116 250 L150 238 L166 300 L120 330 Z" fill="url(#camoB)"/><path d="M284 250 L250 238 L234 300 L280 330 Z" fill="url(#camoB)"/>
+         <path d="M168 238 Q200 262 232 238" stroke="#5b3f8c" stroke-width="12" fill="none" stroke-linecap="round"/>
+         <path d="M168 330 q32 -40 64 0 q10 40 -14 66 q-18 16 -36 0 q-24 -26 -14 -66z" fill="#7a5fb0" opacity=".85"/><path d="M180 345 q20 -18 40 0 q-4 24 -20 30 q-16 -6 -20 -30z" fill="#3e2a63" opacity=".9"/>`
+      : `<path d="M106 252 Q200 226 294 252 L306 540 Q200 562 94 540 Z" fill="#a3a39b"/>
+         <path d="M170 238 Q200 256 230 238" stroke="#8a8a83" stroke-width="10" fill="none"/>
+         <ellipse cx="236" cy="350" rx="22" ry="17" fill="#7c6a50" opacity=".5"/><rect x="138" y="456" width="40" height="34" rx="5" fill="#8b8b84" transform="rotate(-6 158 473)"/>
+         <path d="M140 460 l36 26 M176 458 l-34 30" stroke="#6f6f69" stroke-width="3"/>`;
+    const legs = neu
+      ? `<path d="M110 478 L198 478 L196 774 L94 774 Z" fill="#151515"/><path d="M202 478 L290 478 L306 774 L204 774 Z" fill="#151515"/>
+         <path d="M120 540 l20 40 l-14 30 l26 20 M150 520 l10 60 l18 -24 M118 660 q20 -20 40 0 q-10 30 -30 40" stroke="#f2f2f2" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+         <path d="M230 530 l18 46 l-20 22 l30 18 M262 520 l-8 50 l20 -10 M232 680 q24 -18 46 6 q-14 26 -36 30" stroke="#f2f2f2" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<rect x="132" y="530" width="66" height="176" fill="#c9b58c"/><rect x="202" y="530" width="66" height="176" fill="#c9b58c"/>
+         <rect x="134" y="704" width="60" height="34" fill="#f4f4f0"/><rect x="206" y="704" width="60" height="34" fill="#f4f4f0"/>
+         <rect x="136" y="704" width="56" height="6" fill="#d33" opacity=".6"/><rect x="208" y="704" width="56" height="6" fill="#36c" opacity=".6"/>`;
+    const shoes = neu
+      ? `<g><rect x="80" y="760" width="124" height="48" rx="20" fill="#ffffff"/><rect x="92" y="764" width="62" height="24" rx="10" fill="#2f5fd0"/><rect x="150" y="772" width="44" height="14" rx="7" fill="#f2b632"/><rect x="80" y="796" width="124" height="14" rx="7" fill="#e7e7e7"/><rect x="184" y="764" width="20" height="30" rx="8" fill="#d8253a"/></g>
+         <g><rect x="196" y="760" width="124" height="48" rx="20" fill="#ffffff"/><rect x="246" y="764" width="62" height="24" rx="10" fill="#2f5fd0"/><rect x="206" y="772" width="44" height="14" rx="7" fill="#f2b632"/><rect x="196" y="796" width="124" height="14" rx="7" fill="#e7e7e7"/><rect x="196" y="764" width="20" height="30" rx="8" fill="#d8253a"/></g>`
+      : `<path d="M118 736 L198 736 L200 768 L106 768 Q104 748 118 736z" fill="#6b4f3a"/><path d="M202 736 L282 736 Q296 748 294 768 L200 768z" fill="#6b4f3a"/>
+         <path d="M120 752 l20 4 M240 754 l22 -2" stroke="#4e3a2a" stroke-width="4"/>`;
+    const hair = neu
+      ? `<path d="M134 150 q-6 -40 20 -62 L246 88 q26 22 20 62 q-10 -24 -24 -30 L160 120 q-14 6 -26 30z" fill="${HAIR}"/>`
+      : `<path d="M132 152 q-14 -70 40 -90 q10 -16 30 -8 q20 -14 40 2 q50 10 44 96 q-10 -30 -22 -40 l-6 18 l-14 -26 l-12 20 l-12 -24 l-14 20 l-10 -22 l-14 24 l-12 -18 q-22 14 -38 48z" fill="${HAIR}"/>`;
+    const cap = neu
+      ? `<path d="M128 124 Q132 52 200 50 Q268 52 272 124 Z" fill="#0b0b0b"/><path d="M118 126 Q200 106 300 128 L304 142 Q200 122 116 140 Z" fill="#111"/>
+         <circle cx="222" cy="92" r="11" fill="#c8102e"/><path d="M212 104 q8 10 18 22" stroke="#e8e8e8" stroke-width="3" fill="none"/><text x="150" y="104" font-family="serif" font-size="26" fill="#fff" font-weight="700">LA</text>`
+      : "";
+    const face = neu
+      ? `<ellipse cx="176" cy="156" rx="6.5" ry="8" fill="#2b211b"/><ellipse cx="224" cy="156" rx="6.5" ry="8" fill="#2b211b"/>
+         <path d="M162 136 q14 -8 28 -2 M210 134 q14 -6 28 2" stroke="${HAIR}" stroke-width="6" fill="none" stroke-linecap="round"/>
+         <path d="M174 184 Q200 212 228 182" stroke="#7a3b2a" stroke-width="6" fill="#fff" stroke-linecap="round"/>`
+      : `<ellipse cx="176" cy="158" rx="6" ry="7" fill="#2b211b"/><ellipse cx="224" cy="158" rx="6" ry="7" fill="#2b211b"/>
+         <path d="M160 142 L188 134 M240 142 L212 134" stroke="${HAIR}" stroke-width="6" stroke-linecap="round"/>
+         <path d="M182 198 Q200 184 218 198" stroke="#7a3b2a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 400 820" xmlns="http://www.w3.org/2000/svg">${defs}
+      <g class="body"><rect x="185" y="200" width="30" height="50" fill="${SKIN}"/>${legs}${shoes}${arm(-1)}${arm(1)}${shirt}</g>
+      <g class="head" style="transform-origin:200px 228px">
+        <circle cx="132" cy="160" r="14" fill="${SKIN}"/><circle cx="268" cy="160" r="14" fill="${SKIN}"/>
+        <circle cx="200" cy="152" r="70" fill="${SKIN}"/>${hair}${face}${cap}
+      </g></svg>`;
+  }
+  $("#leoA").innerHTML = leo(false);
+  $("#leoB").innerHTML = leo(true);
+
+  // Emojis + Funkeln
+  const EM = ["🔥", "❤️", "😍", "🔥", "💯", "❤️", "🔥", "😎", "❤️", "🔥"];
+  $("#flies").innerHTML = EM.map((e, i) => `<div class="fly" data-i="${i}">${e}</div>`).join("");
+  const STAR = `<svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5Z" fill="#fff"/></svg>`;
+  const SPK = [[290, 820], [770, 760], [330, 1220], [760, 1300], [540, 640]];
+  $("#sparks").innerHTML = SPK.map(([x, y]) => `<div class="spark" style="left:${x}px;top:${y}px">${STAR}</div>`).join("");
+
+  function cap(scene, t, times) {   // times: [[start,end], ...] je Untertitel
+    $$(".cap span", document.getElementById(scene)).forEach((s, i) => {
+      const [a, b] = times[i];
+      const p = seg(t, a, a + .35), q = seg(t, b - .2, b);
+      s.style.opacity = (p * (1 - q)).toFixed(3);
+      s.style.transform = `translateY(${((1 - eOut(p)) * 30).toFixed(1)}px) scale(${(.92 + .08 * eBack(p)).toFixed(3)})`;
+    });
+  }
+  function bubbles(scene, t, starts, end) {
+    $$(".bub", document.getElementById(scene)).forEach((b, i) => {
+      const p = seg(t, starts[i], starts[i] + .35), q = seg(t, end - .25, end);
+      b.style.opacity = (p > 0 ? 1 : 0) * (1 - q);
+      b.style.transform = `scale(${(p === 0 ? .4 : .4 + .6 * eBack(p)).toFixed(3)}) rotate(${(i % 2 ? 3 : -3)}deg)`;
+    });
+  }
+
+  function render(t) {
+    // Szenen: neue Szene schiebt sich von rechts herein (wie Wischen)
+    ORDER.forEach((id, i) => {
+      const el = document.getElementById(id), a = T[id], nb = ORDER[i + 1] ? T[ORDER[i + 1]] : 99;
+      const vis = t >= a - .45 && t < nb + .02;
+      el.style.display = vis ? "block" : "none"; if (!vis) return;
+      el.style.zIndex = i + 1;
+      const p = i === 0 ? 1 : eInOut(seg(t, a - .45, a));
+      el.style.transform = `translateX(${((1 - p) * 1080).toFixed(1)}px)`;
+    });
+
+    // 1 – ausgelacht
+    cap("s1", t, [[.2, 1.6], [1.6, 4.9]]);
+    bubbles("s1", t, [1.9, 2.45, 3.0, 3.5], 4.95);
+    const head1 = eInOut(seg(t, 2.0, 2.6));
+    $("#leoA .head").style.transform = `translateY(${(head1 * 16).toFixed(1)}px) rotate(${(head1 * 8).toFixed(2)}deg)`;
+    $("#leoA").style.transform = `scale(${(1 + .06 * seg(t, 0, 5)).toFixed(4)}) translateY(${(Math.sin(t * 2) * 3).toFixed(1)}px)`;
+
+    // 2 – Handy
+    cap("s2", t, [[T.s2 + .1, T.s2 + 3.4], [T.s2 + 3.4, T.s3 - .05]]);
+    const ph = seg(t, T.s2 - .2, T.s2 + .6);
+    $("#phone").style.transform = `translateY(${((1 - eOut(ph)) * 500).toFixed(1)}px) rotate(${(-3 + Math.sin(t * 1.3) * .8).toFixed(2)}deg)`;
+    const sc1 = t < T.s2 + 1.9, sc2 = t >= T.s2 + 1.9 && t < T.s2 + 3.6, sc3 = t >= T.s2 + 3.6;
+    $("#sc1").style.display = sc1 ? "block" : "none";
+    $("#sc2").style.display = sc2 ? "block" : "none";
+    $("#sc3").style.display = sc3 ? "block" : "none";
+    $("#sc2").style.transform = `translateY(${(-eInOut(seg(t, T.s2 + 2.2, T.s2 + 3.2)) * 260).toFixed(1)}px)`;
+    $("#sc3").style.transform = `translateY(${((1 - eInOut(seg(t, T.s2 + 3.6, T.s2 + 4.0))) * 100).toFixed(1)}%)`;
+    const taps = [[T.s2 + 1.6, 260, 870], [T.s2 + 3.35, 150, 1000], [T.s2 + 4.6, 260, 1080]];
+    const tp = taps.find(x => t >= x[0] - .12 && t < x[0] + .45);
+    if (tp) { const r = seg(t, tp[0], tp[0] + .45); $("#tap").style.cssText = `left:${tp[1]}px;top:${tp[2]}px;opacity:${(1 - r).toFixed(3)};transform:scale(${(1 + r * .8).toFixed(3)})`; }
+    else $("#tap").style.opacity = 0;
+    const pd = seg(t, T.s2 + 4.8, T.s2 + 5.1);
+    $("#paid").style.opacity = pd.toFixed(3);
+    $("#paid .badge").style.transform = `scale(${(pd === 0 ? .5 : .5 + .5 * eBack(pd)).toFixed(3)})`;
+    $("#check").style.strokeDashoffset = (1 - eOut(seg(t, T.s2 + 4.95, T.s2 + 5.4))).toFixed(3);
+
+    // 3 – Paket
+    cap("s3", t, [[T.s3 + .05, T.s4 - .05]]);
+    const drop = seg(t, T.s3 + .1, T.s3 + .75);
+    const by = drop < 1 ? (1 - eBack(drop)) * -1300 : 0;
+    const squash = 1 - .08 * Math.sin(seg(t, T.s3 + .62, T.s3 + .9) * Math.PI);
+    $("#box").style.transform = `translateY(${by.toFixed(1)}px) scale(${(2 - squash).toFixed(3)}, ${squash.toFixed(3)})`;
+    $("#box").style.transformOrigin = "50% 100%";
+    const op = eBack(seg(t, T.s3 + 1.1, T.s3 + 1.5));
+    $("#box .fl").style.transform = `rotate(${(-op * 105).toFixed(1)}deg)`;
+    $("#box .fr").style.transform = `rotate(${(op * 105).toFixed(1)}deg)`;
+    $$("#s3 .item").forEach((it, i) => {
+      const a = T.s3 + 1.35 + i * .14, p = seg(t, a, a + .6);
+      const x = +it.dataset.x, y = +it.dataset.y, r = +it.dataset.r;
+      const e = eOut(p), arc = Math.sin(p * Math.PI) * -120;
+      it.style.opacity = p > 0 ? 1 : 0;
+      it.style.transform = `translate(${(x * e).toFixed(1)}px, ${(y * e + arc * (1 - e)).toFixed(1)}px) rotate(${(r * e).toFixed(2)}deg) scale(${(.4 + .6 * e).toFixed(3)})`;
+    });
+
+    // 4 – der Coolste
+    cap("s4", t, [[T.s4 + .05, T.s4 + 1.4], [T.s4 + 1.4, T.end - .05]]);
+    const walk = seg(t, T.s4 - .1, T.s4 + 1.1);
+    const bob = walk < 1 ? Math.abs(Math.sin(walk * Math.PI * 4)) * -26 : 0;
+    const pose = eBack(seg(t, T.s4 + 1.15, T.s4 + 1.5));
+    $("#leoB").style.transform = `translateX(${((1 - eOut(walk)) * 700).toFixed(1)}px) translateY(${bob.toFixed(1)}px) scale(${(1 + .04 * pose + .02 * Math.sin(t * 3)).toFixed(4)})`;
+    $("#shadowB").style.transform = `translateX(${((1 - eOut(walk)) * 700).toFixed(1)}px)`;
+    $("#leoB .head").style.transform = `rotate(${(Math.sin(t * 2.4) * 2.5).toFixed(2)}deg)`;
+    bubbles("s4", t, [T.s4 + 1.6, T.s4 + 2.1, T.s4 + 2.6, T.s4 + 3.1], T.end + .2);
+    $$("#s4 .spark").forEach((s, i) => {
+      const a = T.s4 + 1.15 + i * .08, p = seg(t, a, a + .6);
+      s.style.opacity = Math.sin(p * Math.PI).toFixed(3);
+      s.style.transform = `scale(${(.3 + 1.1 * Math.sin(p * Math.PI)).toFixed(3)}) rotate(${(p * 90).toFixed(1)}deg)`;
+    });
+    $$("#s4 .fly").forEach((f, i) => {
+      const a = T.s4 + 1.8 + i * .32, p = seg(t, a, a + 2.4);
+      const x = 120 + ((i * 263) % 840), y0 = 1760;
+      f.style.left = x + "px"; f.style.top = y0 + "px";
+      f.style.opacity = (Math.min(1, p * 5) * (1 - seg(p, .7, 1))).toFixed(3);
+      f.style.transform = `translate(${(Math.sin(p * 6 + i) * 30).toFixed(1)}px, ${(-p * 900).toFixed(1)}px) scale(${(.6 + .5 * p).toFixed(3)})`;
+    });
+
+    // 5 – Schluss
+    $$("#end .mask > span").forEach((s, i) => { s.style.transform = `translateY(${((1 - eOut(seg(t, T.end + .2 + i * .25, T.end + 1.0 + i * .25))) * 115).toFixed(2)}%)`; });
+    const u = seg(t, T.end + .8, T.end + 1.25);
+    $("#url").style.opacity = u > 0 ? 1 : 0;
+    $("#url").style.transform = `translateX(-50%) scale(${(u === 0 ? .6 : .6 + .4 * eBack(u)).toFixed(3)})`;
+    $$("#chips span").forEach((c, i) => { const q = seg(t, T.end + 1.1 + i * .12, T.end + 1.5 + i * .12); c.style.opacity = q; c.style.transform = `translateY(${((1 - eOut(q)) * 24).toFixed(1)}px)`; });
+    $$("#thumbs img").forEach((im, i) => { const q = seg(t, T.end + 1.5 + i * .1, T.end + 1.95 + i * .1); im.style.opacity = q; im.style.transform = `translateY(${((1 - eOut(q)) * 40).toFixed(1)}px)`; });
+    $("#fade").style.opacity = eInOut(seg(t, DURATION - .45, DURATION - .02)).toFixed(3);
+  }
+
+  window.render = render; window.FPS = FPS; window.DURATION = DURATION;
+  window.ready = Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })),
+  ]).then(() => Promise.all(["HG", "IS", "ISI", "SM"].map(f => document.fonts.load(`80px ${f}`)))).then(() => render(0));
+</script>
+</body>
+</html>
