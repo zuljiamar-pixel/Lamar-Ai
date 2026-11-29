@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retail Shop LGLL</title>
+  <meta name="description" content="Retail Shop LGLL – unser Geschäft, unser Sortiment, unsere Produkte.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="logo/logo-zeichen.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo/logo-zeichen.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Farben – helles Design (Standard) */
+      --bg: #ffffff;
+      --fg: #0b0b0b;
+      --grey: #6b6b6b;
+      --text2: #333333;
+      --text3: #444444;
+      --line: #e4e4e4;
+      --line2: #d6d6d2;
+      --soft: #f6f6f4;
+      --header: rgba(255,255,255,.94);
+      --panel: rgba(255,255,255,.95);
+      --band-bg: #0b0b0b;
+      --band-head: #ffffff;
+      --band-fg: #e8e8e8;
+      --band-muted: #8a8a8a;
+      --band-line: #222222;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Hanken Grotesk", system-ui, sans-serif;
+      --max: 1180px;
+      color-scheme: light;
+    }
+    /* Dunkles Design: folgt automatisch der Handy-/Computer-Einstellung */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0b0b;
+        --fg: #f2f2f0;
+        --grey: #9a9a9a;
+        --text2: #cfcfcf;
+        --text3: #bdbdbd;
+        --line: #262626;
+        --line2: #2e2e2e;
+        --soft: #141414;
+        --header: rgba(11,11,11,.92);
+        --panel: rgba(11,11,11,.92);
+        --band-bg: #161616;
+        --band-head: #ffffff;
+        --band-fg: #e8e8e8;
+        --band-muted: #8a8a8a;
+        --band-line: #262626;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b0b0b;
+      --fg: #f2f2f0;
+      --grey: #9a9a9a;
+      --text2: #cfcfcf;
+      --text3: #bdbdbd;
+      --line: #262626;
+      --line2: #2e2e2e;
+      --soft: #141414;
+      --header: rgba(11,11,11,.92);
+      --panel: rgba(11,11,11,.92);
+      --band-bg: #161616;
+      --band-head: #ffffff;
+      --band-fg: #e8e8e8;
+      --band-muted: #8a8a8a;
+      --band-line: #262626;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--bg); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+
+    /* ---------- Kopfzeile / Menü ---------- */
+    header {
+      position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+      background: var(--header);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: block; color: var(--fg); }
+    .logo svg { display: block; height: 46px; width: auto; }
+    .menu { display: flex; gap: 36px; list-style: none; }
+    .menu a { font-size: 15px; position: relative; padding: 4px 0; }
+    .menu a::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 0; height: 1px; background: var(--fg); transition: width .25s;
+    }
+    .menu a:hover::after { width: 100%; }
+    .burger {
+      display: none; background: none; border: 0; cursor: pointer;
+      width: 32px; height: 32px; position: relative;
+    }
+    .burger span {
+      position: absolute; left: 4px; right: 4px; height: 1.5px; background: var(--fg);
+      transition: transform .25s, opacity .25s;
+    }
+    .burger span:nth-child(1) { top: 10px; }
+    .burger span:nth-child(2) { top: 16px; }
+    .burger span:nth-child(3) { top: 22px; }
+    .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ---------- Start ---------- */
+    .hero { padding: 120px 0 110px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(48px, 8.5vw, 112px); line-height: .98; letter-spacing: -.02em;
+      max-width: 11ch;
+    }
+    .hero h1 em { font-style: italic; }
+    .hero-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 40px;
+      margin-top: 56px; flex-wrap: wrap;
+    }
+    .hero p { max-width: 460px; color: var(--text2); font-size: 18px; }
+    .btn {
+      display: inline-block; padding: 15px 30px; border: 1px solid var(--fg);
+      background: var(--fg); color: var(--bg); font-size: 15px; font-weight: 500;
+      transition: background .2s, color .2s;
+    }
+    .btn:hover { background: var(--bg); color: var(--fg); }
+    .btn.ghost { background: transparent; color: var(--fg); }
+    .btn.ghost:hover { background: var(--fg); color: var(--bg); }
+
+    /* ---------- Abschnitte ---------- */
+    section { padding: 110px 0; }
+    .section-head {
+      display: grid; grid-template-columns: 200px 1fr; gap: 40px; margin-bottom: 64px;
+    }
+    .section-num { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); padding-top: 14px; }
+    h2 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(38px, 5vw, 64px); line-height: 1.05; letter-spacing: -.015em;
+    }
+
+    /* Über uns */
+    .about-body { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 40px; }
+    .about-body p { color: var(--text2); }
+    .facts {
+      grid-column: 2 / 4; display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--fg); margin-top: 40px;
+    }
+    .fact { padding: 28px 24px 0 0; }
+    .fact strong { display: block; font-family: var(--serif); font-size: 26px; font-weight: 400; margin-bottom: 6px; }
+    .fact span { color: var(--grey); font-size: 15px; }
+
+    /* Sortiment */
+    .range { background: var(--soft); }
+    .range-list { list-style: none; border-top: 1px solid var(--fg); }
+    .range-list li {
+      display: grid; grid-template-columns: 200px 1fr 1.2fr; gap: 40px; align-items: baseline;
+      padding: 34px 0; border-bottom: 1px solid var(--line2);
+    }
+    .range-list .idx { color: var(--grey); font-size: 14px; }
+    .range-list h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; }
+    .range-list p { color: var(--text3); }
+
+    /* Produkte – immer 2 nebeneinander, kompakt */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px;
+      max-width: 760px; margin-left: 240px;
+    }
+    .product { display: grid; gap: 16px; align-content: start; min-width: 0; }
+    .product .img { aspect-ratio: 4 / 5; max-width: 100%; background: var(--soft); overflow: hidden; }
+    .product .img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .product:hover .img img { transform: scale(1.02); }
+    .info { display: grid; gap: 10px; justify-items: start; min-width: 0; }
+    .tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+    .pname { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; text-wrap: balance; }
+    .price { font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .desc { color: var(--text2); font-size: 14px; line-height: 1.5; }
+    .sizes-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin-top: 6px; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .size {
+      font: inherit; font-size: 13px; font-variant-numeric: tabular-nums;
+      min-width: 44px; padding: 7px 10px; cursor: pointer;
+      background: transparent; color: var(--fg); border: 1px solid var(--line2); border-radius: 0;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .size:hover { border-color: var(--fg); }
+    .size[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .size.color {
+      min-width: 0; width: 30px; height: 30px; padding: 0; border-radius: 50%;
+      display: inline-grid; place-items: center; border-color: transparent;
+    }
+    .size.color[aria-pressed="true"] { background: transparent; border-color: var(--fg); }
+    .dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line2); display: block; }
+    .ship { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; font-weight: 500; color: var(--fg); }
+    .ship.pay { margin-top: 0; }
+    .phone { width: 14px; height: 14px; flex: none; position: relative; }
+    .phone::before { content: ""; position: absolute; left: 3px; top: 0; width: 8px; height: 14px; border: 1.5px solid currentColor; border-radius: 2px; box-sizing: border-box; }
+    .flag { width: 14px; height: 14px; flex: none; background: #d52b1e; position: relative; }
+    .flag::before, .flag::after { content: ""; position: absolute; background: #fff; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .flag::before { width: 8px; height: 2.4px; }
+    .flag::after { width: 2.4px; height: 8px; }
+    .order { margin-top: 2px; padding: 12px 18px; font-size: 14px; width: 100%; text-align: center; }
+    .order-msg { font-size: 13px; color: var(--fg); min-height: 1.4em; }
+    .order-msg:empty { display: none; }
+    .note { font-size: 12px; color: var(--grey); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -24px 0 40px 240px; }
+    .filter {
+      font: inherit; font-size: 14px; padding: 9px 18px; cursor: pointer;
+      background: transparent; color: var(--fg); border: 1px solid var(--line2); border-radius: 999px;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .filter:hover { border-color: var(--fg); }
+    .filter[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .filter .count { color: var(--grey); margin-left: 4px; font-variant-numeric: tabular-nums; }
+    .filter[aria-pressed="true"] .count { color: inherit; opacity: .6; }
+    /* Kinderwelt */
+    .nav { gap: 24px; }
+    .menu { order: 2; margin-left: auto; }
+    .kids-btn {
+      order: 3; display: inline-flex; align-items: center; gap: 8px; flex: none;
+      font: inherit; font-size: 14px; font-weight: 500; padding: 7px 14px 7px 8px; cursor: pointer;
+      border-radius: 999px; border: 1px solid var(--fg); background: transparent; color: var(--fg);
+      transition: background .2s, color .2s;
+    }
+    .kids-btn:hover { background: var(--fg); color: var(--bg); }
+    .kids-btn .rb { width: 20px; height: 20px; border-radius: 50%; flex: none;
+      background: conic-gradient(#e63946, #f4a261, #f9d423, #43aa8b, #3a86ff, #9b5de5, #e63946); }
+    body.kids .kids-btn { background: var(--fg); color: var(--bg); }
+    .burger { order: 4; }
+    .menu a { white-space: nowrap; }
+    @media (max-width: 1000px) and (min-width: 761px) {
+      .nav { gap: 16px; } .menu { gap: 16px; } .menu-sep { padding-left: 16px; } .menu a { font-size: 14px; }
+    }
+    .kids-bg { position: fixed; inset: 0; z-index: -1; display: none;
+      background: #4f9fe0 url(bilder/kinderwelt.jpg) center 75% / cover no-repeat; }
+    body.kids { background: transparent; }
+    body.kids .kids-bg { display: block; }
+    body.kids main > section:not(.contact) { background: transparent; border-bottom: 0; padding: 24px 0; }
+    body.kids main > section:not(.contact) > .wrap {
+      background: var(--panel); border-radius: 28px; padding-block: 52px;
+      width: calc(100% - 48px); max-width: calc(var(--max) - 48px);
+    }
+    body.kids .hero { padding-top: 66vh !important; }
+    body.kids .hero .wrap { padding-block: 40px; }
+    body.kids .hero h1 { font-size: clamp(44px, 7vw, 96px); max-width: 12ch; }
+    body.kids main > section:last-of-type { margin-top: 24px; }
+    /* Animationen: Intro, Laufband, Einblenden beim Scrollen */
+    .intro { position: fixed; inset: 0; z-index: 200; background: var(--fg); color: var(--bg); display: grid; place-content: center; justify-items: center; gap: 20px; cursor: pointer; }
+    .intro-word { font-family: var(--serif); font-size: clamp(96px, 24vw, 230px); line-height: .9; display: flex; gap: .05em; }
+    .intro-word > span { display: block; overflow: hidden; padding-bottom: .08em; }
+    .intro-word i { display: block; font-style: normal; transform: translateY(110%); animation: rvUp .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(80ms + var(--i) * 70ms); }
+    .intro-rule { width: min(60vw, 420px); height: 2px; background: currentColor; transform: scaleX(0); animation: rvLine .7s cubic-bezier(.2,.8,.2,1) .55s forwards; }
+    .intro-sub { font-size: 13px; letter-spacing: .4em; text-transform: uppercase; opacity: 0; animation: rvFade .6s ease .75s forwards; }
+    .intro-strip { display: flex; gap: 10px; margin-top: 18px; }
+    .intro-strip img { width: clamp(52px, 12vw, 92px); aspect-ratio: 4 / 5; object-fit: cover; opacity: 0; transform: translateY(18px) scale(.92); animation: rvPop .55s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(.85s + var(--i) * 70ms); }
+    .intro.out { animation: introOut .75s cubic-bezier(.76,0,.24,1) forwards; pointer-events: none; }
+    @keyframes rvUp { to { transform: none; } }
+    @keyframes rvLine { to { transform: scaleX(1); } }
+    @keyframes rvFade { to { opacity: .8; } }
+    @keyframes rvPop { to { opacity: 1; transform: none; } }
+    @keyframes introOut { to { clip-path: inset(0 0 100% 0); } }
+    html.anim [data-hero], html.anim [data-rv] { transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+    html.anim:not(.ready) [data-hero] { opacity: 0; transform: translateY(32px); }
+    html.anim [data-rv]:not(.in) { opacity: 0; transform: translateY(28px); }
+    html.anim .product[data-rv] .img img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+    html.anim .product[data-rv]:not(.in) .img img { transform: scale(1.08); }
+
+    .ticker { background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 28px; overflow: hidden; }
+    .ticker-track { display: flex; width: max-content; animation: tick 70s linear infinite; }
+    .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+    .tk { display: grid; gap: 8px; width: 150px; margin-right: 16px; flex: none; }
+    .tk-img { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--soft); }
+    .tk-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .tk:hover .tk-img img { transform: scale(1.05); }
+    .tk-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; min-width: 0; }
+    .tk-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .tk-price { color: var(--grey); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @keyframes tick { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .intro { display: none; }
+      .ticker { overflow-x: auto; }
+      .ticker-track { animation: none; }
+    }
+
+    /* Bestellung / Kasse */
+    button.btn { font-family: inherit; cursor: pointer; }
+    #checkout {
+      border: 0; padding: 0; margin: auto; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+      background: var(--bg); color: var(--fg); overflow: auto; overscroll-behavior: contain;
+    }
+    #checkout::backdrop { background: rgba(0,0,0,.55); }
+    .co-inner { padding: 28px 28px 32px; display: grid; gap: 22px; }
+    .co-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .co-title { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.05; }
+    .co-close { background: none; border: 0; color: var(--fg); font: inherit; font-size: 30px; line-height: 1; width: 40px; height: 40px; cursor: pointer; }
+    .co-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .co-item img { width: 64px; height: 80px; object-fit: cover; display: block; background: var(--soft); }
+    .co-name { font-weight: 500; font-size: 15px; line-height: 1.3; }
+    .co-opts { color: var(--grey); font-size: 14px; }
+    .co-price { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #checkout fieldset { border: 0; display: grid; gap: 12px; min-width: 0; }
+    #checkout legend { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin-bottom: 10px; }
+    #checkout label { display: grid; gap: 6px; font-size: 14px; }
+    #checkout .opt { color: var(--grey); }
+    #checkout input {
+      font: inherit; font-size: 16px; width: 100%; padding: 12px 12px; border-radius: 0;
+      background: transparent; color: var(--fg); border: 1px solid var(--line2);
+    }
+    #checkout input:focus { outline: none; border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+    #checkout input[aria-invalid="true"] { border-color: #c4261d; box-shadow: inset 0 0 0 1px #c4261d; }
+    .co-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
+    .co-land { font-size: 14px; color: var(--grey); display: flex; align-items: center; gap: 8px; }
+    .co-twint { border: 1px solid var(--fg); padding: 18px 18px 18px; display: grid; gap: 10px; }
+    .co-twint-title { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .co-twint ol { padding-left: 20px; display: grid; gap: 6px; font-size: 14px; color: var(--text2); }
+    .co-sumrow { display: flex; justify-content: space-between; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .co-sumrow.total { font-weight: 600; font-size: 17px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .co-err { color: #c4261d; font-size: 14px; font-weight: 500; }
+    .co-err:empty { display: none; }
+    .co-submit { width: 100%; text-align: center; padding: 16px; font-size: 15px; }
+    .co-small { font-size: 12px; color: var(--grey); text-align: center; }
+    .co-done p { font-size: 15px; color: var(--text2); }
+    .co-done details { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 10px; }
+    .co-done summary { cursor: pointer; font-size: 14px; font-weight: 500; }
+    .co-done textarea { width: 100%; font: inherit; font-size: 13px; padding: 10px; background: var(--soft); color: var(--fg); border: 1px solid var(--line2); border-radius: 0; resize: vertical; margin: 10px 0; }
+    @media (max-width: 760px) {
+      #checkout { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
+      .co-inner { padding: calc(18px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 20px; }
+      .co-title { font-size: 30px; }
+    }
+    .menu-sep { padding-left: 36px; border-left: 1px solid var(--line); }
+
+    .empty {
+      border: 1px solid var(--fg); padding: 90px 40px; text-align: center;
+    }
+    .empty h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; margin-bottom: 16px; }
+    .empty p { color: var(--grey); max-width: 440px; margin: 0 auto 32px; }
+
+    /* Kontakt */
+    .contact { background: var(--band-bg); color: var(--band-head); }
+    .contact .section-num { color: var(--band-muted); }
+    .contact-grid { display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
+    .contact-grid .mail { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.2; overflow-wrap: anywhere; }
+    .contact-grid h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--band-muted); font-weight: 500; margin-bottom: 12px; }
+    .contact-grid p, .contact-grid a { color: var(--band-fg); }
+    .contact-grid a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    footer { background: var(--band-bg); color: var(--band-muted); border-top: 1px solid var(--band-line); }
+    footer .wrap { align-items: center; }
+    .footer-logo { color: var(--band-head); display: block; }
+    .footer-logo svg { display: block; height: 64px; width: auto; }
+    footer .wrap { display: flex; justify-content: space-between; padding-block: 28px; font-size: 14px; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Handy / Tablet ---------- */
+    @media (max-width: 900px) {
+      .section-head, .about-body, .range-list li, .contact-grid { grid-template-columns: 1fr; gap: 16px; }
+      .section-head { margin-bottom: 44px; }
+      .section-num { padding-top: 0; }
+      .about-body > :first-child { display: none; }
+      .facts { grid-column: auto; grid-template-columns: 1fr; margin-top: 24px; }
+      .fact { padding: 20px 0; border-bottom: 1px solid var(--line); }
+      .range-list li { padding: 28px 0; gap: 8px; }
+      .products-grid { margin-left: 0; max-width: none; }
+      .filters { margin-left: 0; margin-top: -16px; gap: 6px; }
+      .filter { font-size: 13px; padding: 7px 13px; }
+      .contact-grid > :first-child { display: none; }
+    }
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+      .burger { display: block; }
+      .tk { width: 120px; margin-right: 12px; }
+      .kids-btn { margin-left: auto; font-size: 13px; padding: 6px 12px 6px 6px; }
+      body.kids main > section:not(.contact) > .wrap { width: calc(100% - 24px); border-radius: 22px; padding-block: 40px; }
+      body.kids .hero { padding-top: 70vh !important; }
+      .logo svg { height: 40px; }
+      .menu {
+        position: absolute; top: 72px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        max-height: 0; overflow: hidden; transition: max-height .3s ease;
+      }
+      .menu.open { max-height: 400px; }
+      .menu li a { display: block; padding: 18px 16px; border-top: 1px solid var(--line); font-size: 17px; }
+      .menu a::after { display: none; }
+      .menu-sep { padding-left: 0; border-left: 0; }
+      .hero { padding: 72px 0 72px; }
+      section { padding: 80px 0; }
+      .empty { padding: 64px 24px; }
+      .products-grid { gap: 36px 14px; }
+      .pname { font-size: 19px; }
+      .desc { font-size: 13px; }
+      .size { font-size: 12px; min-width: 38px; padding: 6px 7px; }
+      .size.color { width: 28px; height: 28px; }
+      .dot { width: 20px; height: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-word"><span><i style="--i:0">L</i></span><span><i style="--i:1">G</i></span><span><i style="--i:2">L</i></span><span><i style="--i:3">L</i></span></div>
+    <div class="intro-rule"></div>
+    <div class="intro-sub">Retail Shop</div>
+    <div class="intro-strip"><img src="bilder/camo-shirt-lila.jpg" alt="" style="--i:0"><img src="bilder/sneaker-bunt.jpg" alt="" style="--i:1"><img src="bilder/rugby-polo-creme.jpg" alt="" style="--i:2"><img src="bilder/cap-la-rose-schwarz.jpg" alt="" style="--i:3"><img src="bilder/jogginghose-flower-hellgrau.jpg" alt="" style="--i:4"></div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement, intro = document.getElementById("intro"), seen = false;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try { seen = sessionStorage.getItem("lgll-intro") === "1"; } catch (e) {}
+      if (!reduce) root.classList.add("anim");
+      if (seen || reduce) { intro.parentNode.removeChild(intro); }
+      else { try { sessionStorage.setItem("lgll-intro", "1"); } catch (e) {} }
+    })();
+  </script>
+  <div class="kids-bg" aria-hidden="true"></div>
+
+  <header>
+    <nav class="wrap nav">
+      <a href="#start" class="logo" aria-label="Retail Shop LGLL, zum Start"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 137 80" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.176 56.0Q1.216 56.0 1.216 55.296Q1.216 54.72 2.048 54.528L3.52 54.272Q4.864 54.016 5.279999999999999 53.568Q5.696 53.12 5.696 51.775999999999996V14.143999999999998Q5.696 12.799999999999997 5.279999999999999 12.351999999999997Q4.864 11.903999999999996 3.52 11.647999999999996L2.048 11.391999999999996Q1.216 11.199999999999996 1.216 10.624000000000002Q1.216 9.920000000000002 2.176 9.920000000000002H13.888Q14.848 9.920000000000002 14.848 10.688000000000002Q14.848 11.263999999999996 14.144 11.391999999999996L12.416 11.647999999999996Q11.072000000000001 11.839999999999996 10.656 12.351999999999997Q10.24 12.863999999999997 10.24 14.207999999999998V50.048Q10.24 52.352 11.552 53.376Q12.864 54.4 14.848 54.4Q16.32 54.4 17.887999999999998 53.792Q19.456 53.184 20.736 51.488Q22.016000000000002 49.792 22.656 46.528L23.488 42.24Q23.68 41.408 24.448 41.408Q25.344 41.408 25.216 42.496L24.448 54.528Q24.32 56.0 22.848 56.0ZM53.056 56.576Q47.872 56.576 44.288 53.632000000000005Q40.704 50.688 38.848 45.344Q36.992000000000004 40.0 36.992000000000004 32.704Q36.992000000000004 25.663999999999998 39.168000000000006 20.384Q41.344 15.104 45.152 12.192Q48.96 9.280000000000001 53.888000000000005 9.280000000000001Q56.384 9.280000000000001 58.432 9.760000000000002Q60.480000000000004 10.240000000000002 62.016000000000005 11.007999999999996Q62.848 11.455999999999996 62.848 12.351999999999997L63.040000000000006 22.08Q63.040000000000006 23.168 62.272000000000006 23.168Q61.568 23.168 61.376000000000005 22.336L60.864000000000004 20.415999999999997Q59.456 15.104 57.664 13.119999999999997Q55.872 11.135999999999996 52.736000000000004 11.135999999999996Q48.064 11.135999999999996 45.024 16.671999999999997Q41.984 22.208 41.984 32.704Q41.984 43.519999999999996 45.088 49.184Q48.192 54.848 53.056 54.848Q55.68000000000001 54.848 57.024 53.696Q58.368 52.544 58.368 49.408V35.391999999999996Q58.368 34.048 57.952 33.536Q57.536 33.024 56.19200000000001 32.896L53.696 32.64Q52.864000000000004 32.576 52.864000000000004 31.872Q52.864000000000004 31.168 53.824 31.168H65.536Q66.49600000000001 31.168 66.49600000000001 31.936Q66.49600000000001 32.512 65.792 32.64L64.83200000000001 32.768Q63.42400000000001 32.96 63.168000000000006 33.536Q62.912000000000006 34.111999999999995 62.912000000000006 35.456V52.8Q62.912000000000006 53.504 62.528000000000006 53.92Q62.144000000000005 54.336 61.184 54.848Q59.648 55.616 57.664 56.096000000000004Q55.68000000000001 56.576 53.056 56.576ZM77.95200000000001 56.0Q76.992 56.0 76.992 55.296Q76.992 54.72 77.82400000000001 54.528L79.296 54.272Q80.64000000000001 54.016 81.05600000000001 53.568Q81.47200000000001 53.12 81.47200000000001 51.775999999999996V14.143999999999998Q81.47200000000001 12.799999999999997 81.05600000000001 12.351999999999997Q80.64000000000001 11.903999999999996 79.296 11.647999999999996L77.82400000000001 11.391999999999996Q76.992 11.199999999999996 76.992 10.624000000000002Q76.992 9.920000000000002 77.95200000000001 9.920000000000002H89.66400000000002Q90.62400000000001 9.920000000000002 90.62400000000001 10.688000000000002Q90.62400000000001 11.263999999999996 89.92000000000002 11.391999999999996L88.19200000000001 11.647999999999996Q86.84800000000001 11.839999999999996 86.43200000000002 12.351999999999997Q86.016 12.863999999999997 86.016 14.207999999999998V50.048Q86.016 52.352 87.328 53.376Q88.64000000000001 54.4 90.62400000000001 54.4Q92.096 54.4 93.66400000000002 53.792Q95.23200000000001 53.184 96.51200000000001 51.488Q97.79200000000002 49.792 98.43200000000002 46.528L99.26400000000001 42.24Q99.45600000000002 41.408 100.22400000000002 41.408Q101.12 41.408 100.99200000000002 42.496L100.22400000000002 54.528Q100.096 56.0 98.62400000000001 56.0ZM112.38400000000001 56.0Q111.424 56.0 111.424 55.296Q111.424 54.72 112.25600000000001 54.528L113.72800000000001 54.272Q115.07200000000002 54.016 115.48800000000001 53.568Q115.90400000000001 53.12 115.90400000000001 51.775999999999996V14.143999999999998Q115.90400000000001 12.799999999999997 115.48800000000001 12.351999999999997Q115.07200000000002 11.903999999999996 113.72800000000001 11.647999999999996L112.25600000000001 11.391999999999996Q111.424 11.199999999999996 111.424 10.624000000000002Q111.424 9.920000000000002 112.38400000000001 9.920000000000002H124.09600000000002Q125.05600000000001 9.920000000000002 125.05600000000001 10.688000000000002Q125.05600000000001 11.263999999999996 124.35200000000002 11.391999999999996L122.62400000000001 11.647999999999996Q121.28000000000002 11.839999999999996 120.864 12.351999999999997Q120.44800000000001 12.863999999999997 120.44800000000001 14.207999999999998V50.048Q120.44800000000001 52.352 121.76000000000002 53.376Q123.07200000000002 54.4 125.05600000000001 54.4Q126.52800000000002 54.4 128.096 53.792Q129.66400000000002 53.184 130.94400000000002 51.488Q132.22400000000002 49.792 132.864 46.528L133.69600000000003 42.24Q133.888 41.408 134.656 41.408Q135.55200000000002 41.408 135.424 42.496L134.656 54.528Q134.52800000000002 56.0 133.056 56.0Z M8.347000000000005 76.0V67.9845H10.819500000000005Q11.762500000000003 67.9845 12.354750000000003 68.26050000000001Q12.947000000000003 68.5365 13.228750000000003 69.04825Q13.510500000000004 69.56 13.510500000000004 70.2615Q13.510500000000004 71.2965 12.918250000000004 71.883Q12.326000000000004 72.4695 11.210500000000003 72.5615Q11.015000000000004 72.573 10.762000000000004 72.573Q10.509000000000004 72.573 10.290500000000005 72.573H9.520000000000003V76.0ZM12.786000000000005 76.0 10.727500000000004 72.435 11.923500000000004 72.2855 14.131500000000004 76.0ZM9.520000000000003 71.538H10.704500000000003Q11.187500000000004 71.538 11.549750000000003 71.41725Q11.912000000000004 71.2965 12.130500000000005 71.0205Q12.349000000000004 70.7445 12.349000000000004 70.273Q12.349000000000004 69.8015 12.130500000000005 69.53125Q11.912000000000004 69.261 11.544000000000004 69.146Q11.176000000000004 69.031 10.704500000000003 69.031H9.520000000000003ZM20.481500000000004 76.0V67.9845H25.783V69.031H21.654500000000002V71.377H25.438000000000002V72.4235H21.654500000000002V74.9535H25.783V76.0ZM34.3065 76.0V69.031H31.684500000000003V67.9845H38.1015V69.031H35.491V76.0ZM43.62350000000001 76.0 46.74000000000001 67.9845H47.648500000000006L50.7535 76.0H49.477000000000004L47.2 69.6865L44.911500000000004 76.0ZM45.4635 74.2175 45.82000000000001 73.171H48.557L48.94800000000001 74.2175ZM56.9885 76.0V67.9845H58.161500000000004V76.0ZM65.0865 76.0V67.9845H66.2595V74.9535H69.79V76.0ZM86.72200000000001 76.138Q85.4915 76.138 84.70375000000001 75.494Q83.91600000000001 74.85 83.74350000000001 73.7805L84.882 73.50450000000001Q85.00850000000001 74.2865 85.51450000000001 74.689Q86.02050000000001 75.0915 86.7565 75.0915Q87.182 75.0915 87.50975 74.93625Q87.8375 74.781 88.03300000000002 74.48775Q88.22850000000001 74.1945 88.22850000000001 73.8265Q88.22850000000001 73.4355 88.01575000000001 73.1825Q87.80300000000001 72.9295 87.41775000000001 72.72825Q87.03250000000001 72.527 86.492 72.32Q85.79050000000001 72.0555 85.29025000000001 71.745Q84.79 71.4345 84.51975000000002 71.00325000000001Q84.24950000000001 70.572 84.24950000000001 69.9625Q84.24950000000001 69.3415 84.55425000000001 68.86425Q84.85900000000001 68.387 85.411 68.111Q85.96300000000001 67.83500000000001 86.68750000000001 67.83500000000001Q87.45800000000001 67.83500000000001 88.06175000000002 68.18575000000001Q88.66550000000001 68.5365 89.022 69.238L88.0905 69.813Q87.8375 69.353 87.47525000000002 69.1115Q87.11300000000001 68.87 86.653 68.87Q86.29650000000001 68.87 86.01475 69.00800000000001Q85.733 69.146 85.57775000000001 69.38175000000001Q85.42250000000001 69.6175 85.42250000000001 69.9395Q85.42250000000001 70.273 85.61225000000002 70.5145Q85.802 70.756 86.17575000000001 70.94575Q86.54950000000001 71.13550000000001 87.11300000000001 71.3425Q87.82600000000001 71.6185 88.33200000000001 71.93475000000001Q88.83800000000001 72.251 89.114 72.688Q89.39000000000001 73.125 89.39000000000001 73.7575Q89.39000000000001 74.4475 89.05075000000001 74.98225Q88.7115 75.517 88.1135 75.8275Q87.5155 76.138 86.72200000000001 76.138ZM95.9355 76.0V67.9845H97.1085V71.3425H100.89200000000001V67.9845H102.06500000000001V76.0H100.89200000000001V72.435H97.1085V76.0ZM112.40550000000002 76.1495Q111.29 76.1495 110.44475 75.632Q109.5995 75.1145 109.12800000000001 74.17725Q108.65650000000001 73.24 108.65650000000001 71.998Q108.65650000000001 70.7445 109.12800000000001 69.80725000000001Q109.5995 68.87 110.44475 68.3525Q111.29 67.83500000000001 112.40550000000002 67.83500000000001Q113.54400000000001 67.83500000000001 114.39500000000001 68.3525Q115.24600000000001 68.87 115.7175 69.80725000000001Q116.18900000000001 70.7445 116.18900000000001 71.998Q116.18900000000001 73.24 115.71175000000001 74.17725Q115.23450000000001 75.1145 114.38350000000001 75.632Q113.53250000000001 76.1495 112.40550000000002 76.1495ZM112.40550000000002 75.034Q113.21050000000001 75.034 113.78550000000001 74.66025Q114.36050000000002 74.2865 114.6825 73.60225Q115.00450000000001 72.918 115.00450000000001 71.998Q115.00450000000001 71.0665 114.6825 70.38225Q114.36050000000002 69.69800000000001 113.78550000000001 69.32425Q113.21050000000001 68.9505 112.40550000000002 68.9505Q111.6235 68.9505 111.04275000000001 69.3185Q110.46200000000002 69.6865 110.14575000000002 70.37075Q109.82950000000001 71.055 109.82950000000001 71.998Q109.82950000000001 72.9295 110.14575000000002 73.61375000000001Q110.46200000000002 74.298 111.04275000000001 74.666Q111.6235 75.034 112.40550000000002 75.034ZM122.79200000000002 76.0V67.9845H125.26450000000001Q126.58700000000002 67.9845 127.27125000000001 68.5595Q127.95550000000001 69.1345 127.95550000000001 70.273Q127.95550000000001 71.4 127.26550000000002 71.998Q126.57550000000002 72.596 125.26450000000001 72.596H123.95350000000002V76.0ZM123.95350000000002 71.561H125.14950000000002Q125.92000000000002 71.561 126.35700000000001 71.25625Q126.79400000000001 70.9515 126.79400000000001 70.2845Q126.79400000000001 69.629 126.37425000000002 69.33000000000001Q125.95450000000002 69.031 125.14950000000002 69.031H123.95350000000002Z"/></svg></a>
+      <button type="button" class="kids-btn" id="kids-btn" aria-pressed="false"><span class="rb" aria-hidden="true"></span><span class="kb-text">Kinderwelt</span></button>
+      <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="menu" id="menu">
+        <li><a href="#schuhe">Schuhe</a></li>
+        <li><a href="#shirts">Shirts</a></li>
+        <li><a href="#hosen">Hosen</a></li>
+        <li><a href="#accessoires">Accessoires</a></li>
+        <li class="menu-sep"><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section class="hero" id="start">
+      <div class="wrap">
+        <div class="eyebrow" id="hero-eyebrow">Willkommen bei Retail Shop LGLL</div>
+        <h1 id="hero-h1">Gute Dinge, <em>einfach</em> gemacht.</h1>
+        <div class="hero-bottom">
+          <p id="hero-p">Hier steht ein kurzer Satz über euer Geschäft – wer ihr seid und was euch besonders macht. Kurz und ehrlich.</p>
+          <a href="#produkte" class="btn" id="hero-btn">Zu den Produkten</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAUFBAND -->
+    <div class="ticker" aria-label="Produkte im Überblick"><div class="ticker-track" id="ticker"></div></div>
+
+    <!-- ÜBER UNS -->
+    <section id="ueber-uns">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-num">Über uns</div>
+          <h2>Vier Jungs,<br>ein Shop.</h2>
+        </div>
+        <div class="about-body">
+          <div></div>
+          <p>Wir sind vier Jungs: Luis, Gabriel, Lamar und Lenox. Zusammen führen wir Retail Shop LGLL und verkaufen coole Kleider, Schuhe und Caps zu kleinen Preisen.</p>
+          <p>Luis bestellt die Kleider in unser Lager. Gabriel und Luis verpacken eure Bestellungen und schicken die Pakete los. Lamar macht die Website und alles, was online passiert, und nimmt eure Bestellungen an. Lenox macht die Werbung. So geht jede Bestellung durch unsere eigenen Hände.</p>
+          <div class="facts">
+            <div class="fact"><strong>Luis</strong><span>Einkauf, Verpacken &amp; Versand</span></div>
+            <div class="fact"><strong>Gabriel</strong><span>Verpacken &amp; Versand</span></div>
+            <div class="fact"><strong>Lamar</strong><span>Website, Online &amp; Bestellungen</span></div>
+            <div class="fact"><strong>Lenox</strong><span>Werbung</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SORTIMENT -->
+    <section class="range" id="sortiment">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-num">Sortiment</div>
+          <h2>Was wir verkaufen.</h2>
+        </div>
+        <ul class="range-list">
+          <li>
+            <span class="idx">A</span>
+            <h3>Schuhe</h3>
+            <p>Schuhe für jeden Tag und besondere Anlässe. Bequem, gut verarbeitet und mit Stil.</p>
+          </li>
+          <li>
+            <span class="idx">B</span>
+            <h3>Kleider</h3>
+            <p>Kleider, die gut sitzen und sich gut anfühlen. Vom lässigen Alltagslook bis zum besonderen Auftritt.</p>
+          </li>
+          <li>
+            <span class="idx">C</span>
+            <h3>Accessoires</h3>
+            <p>Caps, Mützen und mehr. Die passenden Teile, die deinen Look fertig machen.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRODUKTE -->
+    <section id="produkte">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-num">Produkte</div>
+          <h2>Unsere Produkte.</h2>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Kategorie wählen"></div>
+        <div id="products"></div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="contact" id="kontakt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-num">Kontakt</div>
+          <h2>Schreibt uns.<br>Wir antworten gern.</h2>
+        </div>
+        <div class="contact-grid">
+          <div></div>
+          <div>
+            <h4>E-Mail</h4>
+            <a class="mail" href="mailto:retailshoplgll@gmail.com">retailshoplgll@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="checkout" aria-labelledby="co-title">
+    <form class="co-inner" id="co-form" novalidate>
+      <div class="co-head">
+        <h2 class="co-title" id="co-title">Bestellung</h2>
+        <button type="button" class="co-close" data-close aria-label="Schliessen">×</button>
+      </div>
+      <div class="co-item">
+        <img id="co-img" alt="">
+        <div><p class="co-name" id="co-name"></p><p class="co-opts" id="co-opts"></p></div>
+        <p class="co-price" id="co-price"></p>
+      </div>
+      <fieldset>
+        <legend>Lieferadresse</legend>
+        <label for="co-fullname">Vor- und Nachname<input id="co-fullname" name="name" autocomplete="name" required></label>
+        <label for="co-street">Strasse und Hausnummer<input id="co-street" name="street" autocomplete="street-address" required></label>
+        <div class="co-row">
+          <label for="co-plz">PLZ<input id="co-plz" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="4" required></label>
+          <label for="co-ort">Ort<input id="co-ort" name="ort" autocomplete="address-level2" required></label>
+        </div>
+        <p class="co-land"><span class="flag" aria-hidden="true"></span>Schweiz (wir liefern nur innerhalb der Schweiz)</p>
+      </fieldset>
+      <fieldset>
+        <legend>Kontakt</legend>
+        <label for="co-tel">Handynummer für TWINT<input id="co-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="079 123 45 67" required></label>
+        <label for="co-mail"><span>E-Mail <span class="opt">(freiwillig)</span></span><input id="co-mail" name="email" type="email" autocomplete="email"></label>
+      </fieldset>
+      <div class="co-twint">
+        <p class="co-twint-title"><span class="phone" aria-hidden="true"></span>Bezahlung mit TWINT</p>
+        <ol>
+          <li>Du schickst die Bestellung ab.</li>
+          <li>Wir schicken dir eine TWINT-Zahlungsanfrage auf deine Handynummer.</li>
+          <li>Du bestätigst sie in deiner TWINT-App. Danach versenden wir deine Bestellung.</li>
+        </ol>
+        <div class="co-sumrow"><span>Artikel</span><span id="co-sub"></span></div>
+        <div class="co-sumrow"><span>Versand</span><span id="co-ship"></span></div>
+        <div class="co-sumrow total"><span>Total mit TWINT</span><span id="co-total"></span></div>
+      </div>
+      <p class="co-err" id="co-err" aria-live="polite"></p>
+      <button type="submit" class="btn co-submit">Bestellung abschicken</button>
+      <p class="co-small">Lieferung nur innerhalb der Schweiz · Bezahlung nur mit TWINT</p>
+    </form>
+    <div class="co-inner co-done" id="co-done" hidden>
+      <div class="co-head">
+        <h2 class="co-title">Fast geschafft.</h2>
+        <button type="button" class="co-close" data-close aria-label="Schliessen">×</button>
+      </div>
+      <p>Deine E-Mail-App hat sich mit der fertigen Bestellung geöffnet. Tippe dort auf <b>Senden</b>.</p>
+      <p>Danach bekommst du von uns die TWINT-Zahlungsanfrage über <b id="co-done-sum"></b> auf <b id="co-done-tel"></b>.</p>
+      <details>
+        <summary>Die E-Mail-App hat sich nicht geöffnet?</summary>
+        <p>Kopiere die Bestellung und schicke sie an <b>retailshoplgll@gmail.com</b>.</p>
+        <textarea id="co-text" rows="9" readonly></textarea>
+        <button type="button" class="btn ghost" id="co-copy">Bestellung kopieren</button>
+      </details>
+      <button type="button" class="btn co-submit" data-close>Fertig</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">
+      <a href="#start" class="footer-logo" aria-label="Retail Shop LGLL, zum Start"><svg xmlns="http://www.w3.org/2000/svg" viewBox="358 80 484 263" role="img" aria-label="Retail Shop LGLL"><title>Retail Shop LGLL</title><path fill="currentColor" d="M363.42 250.0Q359.97 250.0 359.97 247.47Q359.97 245.4 362.96000000000004 244.71L368.25 243.79Q373.08000000000004 242.87 374.57500000000005 241.26Q376.07000000000005 239.65 376.07000000000005 234.82V99.57999999999998Q376.07000000000005 94.75 374.57500000000005 93.14Q373.08000000000004 91.53 368.25 90.60999999999999L362.96000000000004 89.69Q359.97 89.0 359.97 86.93Q359.97 84.4 363.42 84.4H405.51000000000005Q408.96000000000004 84.4 408.96000000000004 87.16Q408.96000000000004 89.22999999999999 406.43 89.69L400.22 90.60999999999999Q395.39000000000004 91.29999999999998 393.89500000000004 93.13999999999999Q392.40000000000003 94.97999999999999 392.40000000000003 99.81V228.61Q392.40000000000003 236.89 397.115 240.57Q401.83000000000004 244.25 408.96000000000004 244.25Q414.25 244.25 419.885 242.065Q425.52000000000004 239.88 430.12 233.785Q434.72 227.69 437.02000000000004 215.96L440.01 200.55Q440.70000000000005 197.56 443.46000000000004 197.56Q446.68 197.56 446.22 201.47L443.46000000000004 244.71Q443.0 250.0 437.71000000000004 250.0ZM545.52 252.07Q526.89 252.07 514.01 241.49Q501.13000000000005 230.91 494.46000000000004 211.70499999999998Q487.79 192.5 487.79 166.28Q487.79 140.98 495.61 122.005Q503.43 103.03 517.115 92.565Q530.8000000000001 82.1 548.51 82.1Q557.48 82.1 564.84 83.82499999999999Q572.2 85.54999999999998 577.72 88.31Q580.71 89.91999999999999 580.71 93.13999999999999L581.4000000000001 128.1Q581.4000000000001 132.01 578.6400000000001 132.01Q576.11 132.01 575.4200000000001 129.01999999999998L573.58 122.11999999999999Q568.52 103.03 562.0799999999999 95.89999999999999Q555.64 88.76999999999998 544.37 88.76999999999998Q527.58 88.76999999999998 516.655 108.66499999999999Q505.73 128.56 505.73 166.28Q505.73 205.15 516.885 225.505Q528.0400000000001 245.86 545.52 245.86Q554.95 245.86 559.78 241.72000000000003Q564.61 237.58 564.61 226.31V175.94Q564.61 171.11 563.115 169.27Q561.62 167.43 556.7900000000001 166.97L547.82 166.05Q544.83 165.82 544.83 163.29Q544.83 160.76 548.28 160.76H590.37Q593.82 160.76 593.82 163.51999999999998Q593.82 165.59 591.2900000000001 166.05L587.84 166.51Q582.78 167.2 581.86 169.26999999999998Q580.94 171.34 580.94 176.17000000000002V238.5Q580.94 241.03 579.5600000000001 242.525Q578.1800000000001 244.02 574.73 245.86Q569.21 248.62 562.08 250.345Q554.95 252.07 545.52 252.07ZM634.2400000000001 250.0Q630.7900000000001 250.0 630.7900000000001 247.47Q630.7900000000001 245.4 633.7800000000001 244.71L639.07 243.79Q643.9000000000001 242.87 645.3950000000001 241.26Q646.8900000000001 239.65 646.8900000000001 234.82V99.57999999999998Q646.8900000000001 94.75 645.3950000000001 93.14Q643.9000000000001 91.53 639.07 90.60999999999999L633.7800000000001 89.69Q630.7900000000001 89.0 630.7900000000001 86.93Q630.7900000000001 84.4 634.2400000000001 84.4H676.33Q679.7800000000001 84.4 679.7800000000001 87.16Q679.7800000000001 89.22999999999999 677.2500000000001 89.69L671.0400000000001 90.60999999999999Q666.21 91.29999999999998 664.715 93.13999999999999Q663.22 94.97999999999999 663.22 99.81V228.61Q663.22 236.89 667.9350000000001 240.57Q672.6500000000001 244.25 679.7800000000001 244.25Q685.07 244.25 690.705 242.065Q696.34 239.88 700.94 233.785Q705.5400000000001 227.69 707.84 215.96L710.83 200.55Q711.5200000000001 197.56 714.2800000000001 197.56Q717.5000000000001 197.56 717.0400000000001 201.47L714.2800000000001 244.71Q713.82 250.0 708.5300000000001 250.0ZM757.2300000000001 250.0Q753.7800000000001 250.0 753.7800000000001 247.47Q753.7800000000001 245.4 756.7700000000001 244.71L762.0600000000001 243.79Q766.8900000000001 242.87 768.3850000000001 241.26Q769.8800000000001 239.65 769.8800000000001 234.82V99.57999999999998Q769.8800000000001 94.75 768.3850000000001 93.14Q766.8900000000001 91.53 762.0600000000001 90.60999999999999L756.7700000000001 89.69Q753.7800000000001 89.0 753.7800000000001 86.93Q753.7800000000001 84.4 757.2300000000001 84.4H799.32Q802.7700000000001 84.4 802.7700000000001 87.16Q802.7700000000001 89.22999999999999 800.2400000000001 89.69L794.0300000000001 90.60999999999999Q789.2 91.29999999999998 787.705 93.13999999999999Q786.21 94.97999999999999 786.21 99.81V228.61Q786.21 236.89 790.9250000000001 240.57Q795.6400000000001 244.25 802.7700000000001 244.25Q808.0600000000001 244.25 813.695 242.065Q819.33 239.88 823.9300000000001 233.785Q828.5300000000001 227.69 830.83 215.96L833.82 200.55Q834.5100000000001 197.56 837.2700000000001 197.56Q840.4900000000001 197.56 840.0300000000001 201.47L837.2700000000001 244.71Q836.8100000000001 250.0 831.5200000000001 250.0Z M394.09700000000004 340.0V313.514H402.267Q405.38300000000004 313.514 407.34000000000003 314.42600000000004Q409.297 315.338 410.228 317.029Q411.159 318.72 411.159 321.038Q411.159 324.458 409.202 326.396Q407.245 328.334 403.559 328.638Q402.913 328.676 402.077 328.676Q401.241 328.676 400.519 328.676H397.973V340.0ZM408.765 340.0 401.963 328.22 405.915 327.726 413.211 340.0ZM397.973 325.256H401.887Q403.483 325.256 404.68 324.85699999999997Q405.877 324.458 406.59900000000005 323.54600000000005Q407.321 322.634 407.321 321.076Q407.321 319.51800000000003 406.59900000000005 318.625Q405.877 317.73199999999997 404.661 317.352Q403.445 316.972 401.887 316.972H397.973ZM436.011 340.0V313.514H453.529V316.972H439.887V324.724H452.389V328.182H439.887V336.542H453.529V340.0ZM483.511 340.0V316.972H474.847V313.514H496.051V316.972H487.425V340.0ZM516.115 340.0 526.413 313.514H529.415L539.675 340.0H535.457L527.933 319.138L520.371 340.0ZM522.1949999999999 334.11 523.3729999999999 330.652H532.4169999999999L533.709 334.11ZM562.095 340.0V313.514H565.971V340.0ZM590.671 340.0V313.514H594.547V336.542H606.2130000000001V340.0ZM665.797 340.456Q661.731 340.456 659.1279999999999 338.328Q656.525 336.2 655.955 332.666L659.717 331.754Q660.135 334.338 661.807 335.668Q663.479 336.998 665.911 336.998Q667.317 336.998 668.4 336.485Q669.483 335.972 670.1289999999999 335.003Q670.775 334.034 670.775 332.818Q670.775 331.526 670.072 330.69Q669.369 329.854 668.096 329.18899999999996Q666.823 328.524 665.037 327.84Q662.719 326.966 661.066 325.94Q659.413 324.914 658.52 323.48900000000003Q657.627 322.064 657.627 320.05Q657.627 317.998 658.634 316.421Q659.641 314.844 661.4649999999999 313.932Q663.289 313.02 665.683 313.02Q668.229 313.02 670.224 314.179Q672.219 315.338 673.397 317.656L670.319 319.556Q669.483 318.036 668.2860000000001 317.238Q667.089 316.44 665.569 316.44Q664.391 316.44 663.46 316.89599999999996Q662.529 317.352 662.0160000000001 318.131Q661.503 318.91 661.503 319.974Q661.503 321.076 662.13 321.874Q662.757 322.672 663.992 323.299Q665.227 323.926 667.089 324.61Q669.445 325.522 671.117 326.567Q672.789 327.612 673.701 329.05600000000004Q674.613 330.5 674.613 332.59Q674.613 334.87 673.492 336.637Q672.371 338.404 670.395 339.43Q668.419 340.456 665.797 340.456ZM698.0590000000001 340.0V313.514H701.9350000000001V324.61H714.437V313.514H718.3130000000001V340.0H714.437V328.22H701.9350000000001V340.0ZM754.299 340.494Q750.613 340.494 747.82 338.784Q745.027 337.074 743.469 333.977Q741.9110000000001 330.88 741.9110000000001 326.776Q741.9110000000001 322.634 743.469 319.53700000000003Q745.027 316.44 747.82 314.73Q750.613 313.02 754.299 313.02Q758.061 313.02 760.873 314.73Q763.6850000000001 316.44 765.243 319.53700000000003Q766.801 322.634 766.801 326.776Q766.801 330.88 765.224 333.977Q763.647 337.074 760.835 338.784Q758.023 340.494 754.299 340.494ZM754.299 336.808Q756.9590000000001 336.808 758.859 335.573Q760.759 334.338 761.8230000000001 332.077Q762.8870000000001 329.816 762.8870000000001 326.776Q762.8870000000001 323.698 761.8230000000001 321.437Q760.759 319.176 758.859 317.94100000000003Q756.9590000000001 316.706 754.299 316.706Q751.715 316.706 749.796 317.922Q747.8770000000001 319.138 746.8320000000001 321.399Q745.787 323.66 745.787 326.776Q745.787 329.854 746.8320000000001 332.115Q747.8770000000001 334.376 749.796 335.592Q751.715 336.808 754.299 336.808ZM790.437 340.0V313.514H798.607Q802.977 313.514 805.238 315.414Q807.499 317.314 807.499 321.076Q807.499 324.8 805.219 326.776Q802.939 328.752 798.607 328.752H794.275V340.0ZM794.275 325.332H798.227Q800.773 325.332 802.217 324.325Q803.661 323.318 803.661 321.114Q803.661 318.948 802.2739999999999 317.96Q800.887 316.972 798.227 316.972H794.275Z"/><rect x="360.0" y="282" width="480.1" height="2" fill="currentColor"/></svg></a>
+      <span>© <span id="year"></span> Retail Shop LGLL · Impressum · Datenschutz</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       PRODUKTE
+       Hier kommen später eure Produkte rein. Solange die Liste
+       leer ist, zeigt die Seite automatisch „Bald verfügbar“.
+
+       Beispiel für ein Produkt (einfach kopieren und anpassen):
+       {
+         name: "Produktname",
+         beschreibung: "Kurze Beschreibung",
+         preis: "29,00 €",
+         bild: "bilder/produkt1.jpg"
+       },
+       ========================================================= */
+    const produkte = [
+      {
+        name: "Langarmshirt „Have passion“",
+        typ: "Shirts",
+        kategorie: "Kinder",
+        beschreibung: "Raglan-Langarmshirt in Schwarz-Weiss. Vorne und auf beiden Ärmeln steht in Schreibschrift „Have passion and love for life“.",
+        preis: "CHF 10.–",               // leer lassen = „Preis auf Anfrage“
+        groessenTitel: "Grösse (Alter)",
+        groessen: ["5–6 J", "7–8 J", "9–10 J", "11–12 J", "13 J"],
+        hinweis: "Vorbestellung · Lieferung in 6–13 Werktagen",
+        bild: "bilder/langarmshirt-have-passion.jpg"
+      },
+      {
+        name: "Langarmshirt „Scream“",
+        typ: "Shirts",
+        kategorie: "Unisex",
+        beschreibung: "Oversize-Langarmshirt mit Freiheitsstatue-Print vorne und grossem „SCREAM“-Schriftzug auf beiden Ärmeln.",
+        preis: "CHF 15.–",
+        farben: [
+          { name: "Schwarz", farbe: "#111111" },
+          { name: "Grau",    farbe: "#55585b" },
+          { name: "Blau",    farbe: "#1f5aa6" },
+          { name: "Beige",   farbe: "#ddd3c2" },
+          { name: "Weiss",    farbe: "#f4f4f4" },
+          { name: "Rot",     farbe: "#a3191d" }
+        ],
+        groessen: ["S", "M", "L", "XL", "XXL"],
+        hinweis: "Bild zeigt die Farbe Schwarz",
+        bild: "bilder/langarmshirt-scream-schwarz.jpg"
+      },
+      {
+        name: "Camo-Langarmshirt „Hello“",
+        typ: "Shirts",
+        kategorie: "Unisex",
+        beschreibung: "Raglan-Langarmshirt mit Camouflage-Ärmeln und grossem „Hello“-Print vorne.",
+        preis: "CHF 18.–",
+        farben: [
+          { name: "Weiss-Schwarz", farbe: "linear-gradient(135deg,#ffffff 50%,#222222 50%)", bild: "bilder/camo-shirt-weiss-schwarz.jpg" },
+          { name: "Grau",          farbe: "linear-gradient(135deg,#bdbdbd 50%,#222222 50%)", bild: "bilder/camo-shirt-grau.jpg" },
+          { name: "Rosa",          farbe: "linear-gradient(135deg,#f3c6d3 50%,#222222 50%)", bild: "bilder/camo-shirt-rosa.jpg" },
+          { name: "Bordeaux",      farbe: "#7a1f2b", bild: "bilder/camo-shirt-bordeaux.jpg" },
+          { name: "Grün",          farbe: "#3f5a3c", bild: "bilder/camo-shirt-gruen.jpg" },
+          { name: "Lila",          farbe: "#5b3f8c", bild: "bilder/camo-shirt-lila.jpg" },
+          { name: "Braun",         farbe: "#6b4a3a", bild: "bilder/camo-shirt-braun.jpg" },
+          { name: "Oliv",          farbe: "linear-gradient(135deg,#d9d4c8 50%,#5f6b4a 50%)", bild: "bilder/camo-shirt-oliv.jpg" }
+        ],
+        groessen: ["S", "M", "L", "XL", "XXL", "XXXL"],
+        hinweis: "Vorbestellung · Lieferung in 7–12 Werktagen",
+        bild: "bilder/camo-shirt-weiss-schwarz.jpg"
+      },
+      {
+        name: "Rugby-Polo „Rich Soul“",
+        typ: "Shirts",
+        kategorie: "Unisex",
+        beschreibung: "Gestreiftes Langarm-Polo im College-Stil mit weissem Kragen, Wappen und Schriftzug auf Brust und Ärmeln.",
+        preis: "CHF 15.–",
+        farben: [
+          { name: "Grau-Navy",  farbe: "linear-gradient(135deg,#7d7f84 50%,#1d2333 50%)", bild: "bilder/rugby-polo-grau.jpg" },
+          { name: "Creme-Navy", farbe: "linear-gradient(135deg,#efe9da 50%,#1d2a4a 50%)", bild: "bilder/rugby-polo-creme.jpg" },
+          { name: "Grün-Navy",  farbe: "linear-gradient(135deg,#1f6b45 50%,#1d2333 50%)", bild: "bilder/rugby-polo-gruen.jpg" }
+        ],
+        groessen: ["XS", "S", "M", "L", "XL", "XXL", "XXXL"],
+        hinweis: "Vorbestellung · Lieferung in 7–12 Werktagen",
+        bild: "bilder/rugby-polo-grau.jpg"
+      },
+      {
+        name: "Sneaker „Street“",
+        typ: "Schuhe",
+        kategorie: "Schuhe",
+        beschreibung: "Chunky Sneaker mit dicken Schnürsenkeln und Mesh-Einsätzen. Weite Passform.",
+        preis: "CHF 30.–",
+        farben: [
+          { name: "Beige",   farbe: "#e6e1d6", bild: "bilder/sneaker-beige.jpg" },
+          { name: "Schwarz", farbe: "#111111", bild: "bilder/sneaker-schwarz.jpg" },
+          { name: "Bunt",    farbe: "conic-gradient(#1f4fbf 0 33%, #f2b632 0 66%, #d8253a 0)", bild: "bilder/sneaker-bunt.jpg" }
+        ],
+        groessenTitel: "Grösse (EU)",
+        groessen: ["38.5", "39.5", "40", "41", "42", "43", "43.5", "44.5", "45", "46"],
+        bild: "bilder/sneaker-schwarz.jpg"
+      },
+      {
+        name: "Skate-Sneaker „Rope“",
+        typ: "Schuhe",
+        kategorie: "Schuhe",
+        beschreibung: "Schwarzer Plateau-Sneaker im Skate-Look mit dicker Zunge und weissen Kordel-Schnürsenkeln.",
+        preis: "CHF 35.–",
+        groessenTitel: "Grösse (EU)",
+        groessen: ["36.5", "37", "38", "38.5", "40", "41", "43", "43.5", "45", "46", "46.5", "47"],
+        hinweis: "Vorbestellung · Lieferung in 6–13 Werktagen",
+        bild: "bilder/skate-sneaker-schwarz.jpg"
+      },
+      {
+        name: "Weite Hose „Extraordinary“",
+        typ: "Hosen",
+        kategorie: "Kinder",
+        beschreibung: "Schwarze Hose mit weitem Bein und grossem weissem Graffiti-Schriftzug vorne.",
+        preis: "CHF 10.–",
+        groessenTitel: "Grösse (Alter)",
+        groessen: ["5–6 J", "7–8 J", "9–10 J", "11–12 J", "13 J"],
+        hinweis: "Vorbestellung · Lieferung in 6–13 Werktagen",
+        bild: "bilder/hose-extraordinary-kinder.jpg"
+      },
+      {
+        name: "Jogginghose „Flower“",
+        typ: "Hosen",
+        kategorie: "Kinder",
+        beschreibung: "Weite Jogginghose mit Kirschblüten-Stickerei, „Flower“-Schriftzug, elastischem Bund und Kordelzug.",
+        preis: "CHF 15.–",
+        farben: [
+          { name: "Schwarz",    farbe: "#111111", bild: "bilder/jogginghose-flower-schwarz.jpg" },
+          { name: "Dunkelgrau", farbe: "#5b5d60", bild: "bilder/jogginghose-flower-dunkelgrau.jpg" },
+          { name: "Hellgrau",   farbe: "#bdbdbd", bild: "bilder/jogginghose-flower-hellgrau.jpg" }
+        ],
+        groessenTitel: "Grösse (Alter)",
+        groessen: ["9 J", "10 J", "11 J", "12 J", "14 J", "15 J"],
+        bild: "bilder/jogginghose-flower-schwarz.jpg"
+      },
+      {
+        name: "Snapback-Cap „LA Rose“",
+        typ: "Accessoires",
+        kategorie: "Unisex",
+        beschreibung: "Cap mit flachem Schirm, gestickter Rose und „LA“-Schriftzug vorne und seitlich.",
+        preis: "CHF 8.–",
+        farben: [
+          { name: "Schwarz",  farbe: "#111111" },
+          { name: "Rosa",     farbe: "#f4b6c8" },
+          { name: "Grün",     farbe: "#1e9e4a" },
+          { name: "Hellblau", farbe: "#9cc9ec" },
+          { name: "Rot",      farbe: "#c8102e" }
+        ],
+        hinweis: "Vorbestellung · Lieferung in 7–12 Werktagen · Bild zeigt Schwarz",
+        bild: "bilder/cap-la-rose-schwarz.jpg"
+      },
+      {
+        name: "Strickmütze „Graffiti“",
+        typ: "Accessoires",
+        kategorie: "Unisex",
+        beschreibung: "Warme Beanie mit grossem eingestricktem Graffiti-Schriftzug.",
+        preis: "CHF 5.–",
+        farben: [
+          { name: "Schwarz", farbe: "#111111" },
+          { name: "Weiss",   farbe: "#f4f2ec" },
+          { name: "Grau",    farbe: "#8e8e8e" },
+          { name: "Braun",   farbe: "#4a2c25" },
+          { name: "Rot",     farbe: "#c0262c" }
+        ],
+        bild: "bilder/muetze-graffiti.jpg"
+      },
+    ];
+
+    const EMAIL = "retailshoplgll@gmail.com";
+    const box = document.getElementById("products");
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    if (produkte.length === 0) {
+      box.innerHTML = `
+        <div class="empty">
+          <h3>Bald verfügbar.</h3>
+          <p>Wir arbeiten gerade an unseren ersten Produkten. Schaut bald wieder vorbei – oder schreibt uns, wenn ihr Fragen habt.</p>
+          <a href="#kontakt" class="btn ghost">Kontakt aufnehmen</a>
+        </div>`;
+    } else {
+      box.innerHTML = `<div class="products-grid">${produkte.map((p, i) => `
+        <article class="product" data-i="${i}">
+          <div class="img">${p.bild ? `<img src="${esc(p.bild)}" alt="${esc(p.name)}" loading="lazy">` : ""}</div>
+          <div class="info">
+            ${p.kategorie ? `<span class="tag">${esc(p.kategorie)}</span>` : ""}
+            <h3 class="pname">${esc(p.name)}</h3>
+            <span class="price">${p.preis ? esc(p.preis) : "Preis auf Anfrage"}</span>
+            <p class="desc">${esc(p.beschreibung)}</p>
+            ${p.farben && p.farben.length ? `
+              <div class="sizes-label" id="fl-${i}" data-base="Farbe">Farbe</div>
+              <div class="sizes" role="group" aria-labelledby="fl-${i}" data-opt="Farbe">
+                ${p.farben.map(f => `<button type="button" class="size color" aria-pressed="false" data-value="${esc(f.name)}" ${f.bild ? `data-bild="${esc(f.bild)}"` : ""} aria-label="${esc(f.name)}" title="${esc(f.name)}"><span class="dot" style="background:${esc(f.farbe)}"></span></button>`).join("")}
+              </div>` : ""}
+            ${p.groessen && p.groessen.length ? `
+              <div class="sizes-label" id="sl-${i}" data-base="${esc(p.groessenTitel || "Grösse")}">${esc(p.groessenTitel || "Grösse")}</div>
+              <div class="sizes" role="group" aria-labelledby="sl-${i}" data-opt="Grösse">
+                ${p.groessen.map(g => `<button type="button" class="size" aria-pressed="false" data-value="${esc(g)}">${esc(g)}</button>`).join("")}
+              </div>` : ""}
+            <p class="ship"><span class="flag" aria-hidden="true"></span>Lieferung nur innerhalb der Schweiz</p>
+            <p class="ship pay"><span class="phone" aria-hidden="true"></span>Bezahlung nur mit TWINT</p>
+            <button type="button" class="btn order">Bestellen</button>
+            <p class="order-msg" aria-live="polite"></p>
+            ${p.hinweis ? `<p class="note">${esc(p.hinweis)}</p>` : ""}
+          </div>
+        </article>`).join("")}</div>`;
+
+      box.querySelectorAll(".product").forEach(card => {
+        const p = produkte[card.dataset.i];
+        const order = card.querySelector(".order");
+        const msg = card.querySelector(".order-msg");
+        const groups = [...card.querySelectorAll(".sizes")];
+        const chosen = {};
+        groups.forEach(g => g.querySelectorAll(".size").forEach(btn => btn.addEventListener("click", () => {
+          g.querySelectorAll(".size").forEach(b => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          chosen[g.dataset.opt] = btn.dataset.value;
+          const lab = document.getElementById(g.getAttribute("aria-labelledby"));
+          const img = card.querySelector(".img img");
+          if (btn.dataset.bild && img) img.src = btn.dataset.bild;
+          lab.textContent = `${lab.dataset.base}: ${btn.dataset.value}`;
+          const missing = groups.filter(x => !chosen[x.dataset.opt]).map(x => x.dataset.opt);
+          msg.textContent = missing.length ? `Bitte noch ${missing.join(" und ")} wählen.` : "";
+        })));
+        order.addEventListener("click", () => {
+          const missing = groups.filter(x => !chosen[x.dataset.opt]).map(x => x.dataset.opt);
+          if (missing.length) { msg.textContent = `Bitte zuerst ${missing.join(" und ")} wählen.`; return; }
+          msg.textContent = "";
+          const img = card.querySelector(".img img");
+          oeffneKasse(p, groups.map(g => [g.dataset.opt, chosen[g.dataset.opt]]), img && img.getAttribute("src"));
+        });
+      });
+    }
+
+    // ---------- Kasse: Bestellung mit TWINT-Zahlungsanfrage ----------
+    // Versandkosten in Franken, z. B. 7 oder 0 (= gratis). null = noch offen.
+    const VERSAND_CHF = null;
+    const dlg = document.getElementById("checkout");
+    const coForm = document.getElementById("co-form");
+    const coDone = document.getElementById("co-done");
+    const coErr = document.getElementById("co-err");
+    const chf = n => Number.isInteger(n) ? `CHF ${n}.–` : `CHF ${n.toFixed(2)}`;
+    const preisZahl = s => { const m = String(s || "").match(/(\d+(?:[.,]\d{1,2})?)/); return m ? parseFloat(m[1].replace(",", ".")) : 0; };
+    let aktuell = null;
+
+    function oeffneKasse(p, auswahl, bild) {
+      aktuell = { p, auswahl };
+      document.getElementById("co-img").src = bild || p.bild || "";
+      document.getElementById("co-name").textContent = p.name;
+      document.getElementById("co-opts").textContent = auswahl.map(([k, v]) => `${k}: ${v}`).join(" · ");
+      document.getElementById("co-price").textContent = p.preis;
+      const sub = preisZahl(p.preis);
+      document.getElementById("co-sub").textContent = chf(sub);
+      document.getElementById("co-ship").textContent = VERSAND_CHF === null ? "wird bestätigt" : VERSAND_CHF === 0 ? "gratis" : chf(VERSAND_CHF);
+      document.getElementById("co-total").textContent = VERSAND_CHF === null ? `${chf(sub)} + Versand` : chf(sub + VERSAND_CHF);
+      coErr.textContent = "";
+      coForm.querySelectorAll("input").forEach(i => i.removeAttribute("aria-invalid"));
+      try {
+        const gespeichert = JSON.parse(localStorage.getItem("lgll-adresse") || "{}");
+        ["fullname", "street", "plz", "ort", "tel", "mail"].forEach(k => { const el = document.getElementById("co-" + k); if (gespeichert[k] && !el.value) el.value = gespeichert[k]; });
+      } catch (_) {}
+      coForm.hidden = false; coDone.hidden = true;
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+      document.documentElement.style.overflow = "hidden";
+      dlg.scrollTop = 0;
+    }
+    function schliesseKasse() {
+      if (dlg.open) { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); }
+      document.documentElement.style.overflow = "";
+    }
+    dlg.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+    dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) schliesseKasse(); });
+
+    function pruefe() {
+      const v = id => document.getElementById("co-" + id).value.trim();
+      const tel = v("tel").replace(/[\s().\/-]/g, "");
+      const regeln = [
+        ["fullname", v("fullname").length >= 3 && /\s/.test(v("fullname")), "Bitte Vor- und Nachnamen eingeben."],
+        ["street", v("street").length >= 3, "Bitte Strasse und Hausnummer eingeben."],
+        ["plz", /^[1-9]\d{3}$/.test(v("plz")), "Bitte eine Schweizer PLZ mit 4 Ziffern eingeben."],
+        ["ort", v("ort").length >= 2, "Bitte den Ort eingeben."],
+        ["tel", /^(\+41|0041|0)7[5-9]\d{7}$/.test(tel), "Bitte eine Schweizer Handynummer eingeben, z. B. 079 123 45 67."],
+        ["mail", !v("mail") || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("mail")), "Die E-Mail-Adresse stimmt nicht."],
+      ];
+      let erster = null;
+      regeln.forEach(([id, ok, text]) => {
+        const el = document.getElementById("co-" + id);
+        if (ok) el.removeAttribute("aria-invalid"); else { el.setAttribute("aria-invalid", "true"); if (!erster) erster = [el, text]; }
+      });
+      if (erster) { coErr.textContent = erster[1]; erster[0].focus(); return null; }
+      coErr.textContent = "";
+      return { fullname: v("fullname"), street: v("street"), plz: v("plz"), ort: v("ort"), tel: v("tel"), mail: v("mail") };
+    }
+
+    coForm.addEventListener("input", e => { if (e.target.getAttribute("aria-invalid")) e.target.removeAttribute("aria-invalid"); });
+    coForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const d = pruefe(); if (!d || !aktuell) return;
+      try { localStorage.setItem("lgll-adresse", JSON.stringify(d)); } catch (_) {}
+      const { p, auswahl } = aktuell;
+      const sub = preisZahl(p.preis);
+      const total = VERSAND_CHF === null ? `${chf(sub)} + Versand` : chf(sub + VERSAND_CHF);
+      const text = [
+        "Neue Bestellung – Retail Shop LGLL", "",
+        `Produkt: ${p.name}`,
+        ...auswahl.map(([k, v]) => `${k}: ${v}`),
+        `Preis: ${p.preis}`,
+        `Total mit TWINT: ${total}`, "",
+        "Lieferadresse:", d.fullname, d.street, `${d.plz} ${d.ort}`, "Schweiz", "",
+        `Handynummer für TWINT: ${d.tel}`,
+        d.mail ? `E-Mail: ${d.mail}` : "E-Mail: –", "",
+        "Bezahlung: Bitte TWINT-Zahlungsanfrage an die Handynummer oben schicken.",
+      ].join("\n");
+      const subject = `Bestellung: ${p.name}${auswahl.length ? " – " + auswahl.map(a => a[1]).join(", ") : ""} – ${d.fullname}`;
+      document.getElementById("co-text").value = text;
+      document.getElementById("co-done-sum").textContent = total;
+      document.getElementById("co-done-tel").textContent = d.tel;
+      coForm.hidden = true; coDone.hidden = false; dlg.scrollTop = 0;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    });
+    document.getElementById("co-copy").addEventListener("click", e => {
+      const ta = document.getElementById("co-text"), btn = e.currentTarget;
+      const fertig = () => { btn.textContent = "Kopiert"; setTimeout(() => btn.textContent = "Bestellung kopieren", 2000); };
+      const auswahlText = () => { ta.focus(); ta.select(); try { document.execCommand("copy"); fertig(); } catch (_) {} };
+      try { navigator.clipboard.writeText(ta.value).then(fertig, auswahlText); } catch (_) { auswahlText(); }
+    });
+
+    // Kategorien (Schuhe / Shirts / Hosen)
+    const KATS = [["alle", "Alle"], ["schuhe", "Schuhe"], ["shirts", "Shirts"], ["hosen", "Hosen"], ["accessoires", "Accessoires"], ["kinder", "Kinder"]];
+    const passt = (p, kat) => kat === "alle" || (p.typ || "").toLowerCase() === kat || (kat === "kinder" && (p.kategorie || "").toLowerCase() === "kinder");
+    const filterBox = document.getElementById("filters");
+    if (produkte.length) {
+      filterBox.innerHTML = KATS.map(([id, label]) => {
+        const n = produkte.filter(p => passt(p, id)).length;
+        return n ? `<button type="button" class="filter" data-kat="${id}" aria-pressed="false">${label}<span class="count">${n}</span></button>` : "";
+      }).join("");
+    }
+    function zeigeKategorie(kat, anim) {
+      if (!KATS.some(([id]) => id === kat)) kat = "alle";
+      filterBox.querySelectorAll(".filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kat === kat)));
+      box.querySelectorAll(".product").forEach(card => {
+        card.hidden = !passt(produkte[card.dataset.i], kat);
+      });
+      if (anim && document.documentElement.classList.contains("anim")) {
+        const vis = [...box.querySelectorAll(".product:not([hidden])")];
+        vis.forEach(c => c.classList.remove("in"));
+        void box.offsetWidth;
+        requestAnimationFrame(() => vis.forEach((c, i) => { c.style.setProperty("--d", Math.min(i, 6) * 70 + "ms"); c.classList.add("in"); }));
+      }
+    }
+    filterBox.addEventListener("click", e => {
+      const b = e.target.closest(".filter"); if (!b) return;
+      zeigeKategorie(b.dataset.kat, true);
+      try { history.replaceState(null, "", b.dataset.kat === "alle" ? "#produkte" : "#" + b.dataset.kat); } catch (_) {}
+    });
+    function vonHash(scroll) {
+      const h0 = location.hash.slice(1);
+      const h = h0 === "caps" ? "accessoires" : h0;
+      if (["schuhe", "shirts", "hosen", "accessoires"].includes(h)) {
+        zeigeKategorie(h, scroll);
+        if (scroll) document.getElementById("produkte").scrollIntoView({ behavior: "smooth" });
+      } else if (!h || h === "produkte") zeigeKategorie("alle");
+    }
+    window.addEventListener("hashchange", () => vonHash(true));
+    document.querySelectorAll('.menu a[href="#schuhe"], .menu a[href="#shirts"], .menu a[href="#hosen"], .menu a[href="#accessoires"]').forEach(a =>
+      a.addEventListener("click", () => { if (location.hash === a.getAttribute("href")) vonHash(true); }));
+    vonHash(true);
+
+    // ---------- Kinderwelt: neuer Hintergrund + Kindersachen ----------
+    const kidsBtn = document.getElementById("kids-btn");
+    const heroEl = { eyebrow: document.getElementById("hero-eyebrow"), h1: document.getElementById("hero-h1"), p: document.getElementById("hero-p"), btn: document.getElementById("hero-btn") };
+    const heroNormal = Object.fromEntries(Object.entries(heroEl).map(([k, el]) => [k, el.innerHTML]));
+    const heroKinder = {
+      eyebrow: "Kinderwelt",
+      h1: "Coole Sachen <em>für Kids.</em>",
+      p: "Shirts und Hosen für Kinder von 5 bis 15 Jahren. Lieferung in die ganze Schweiz, Bezahlung mit TWINT.",
+      btn: "Zu den Kindersachen",
+    };
+    function setzeKinderwelt(an) {
+      document.body.classList.toggle("kids", an);
+      kidsBtn.setAttribute("aria-pressed", String(an));
+      kidsBtn.querySelector(".kb-text").textContent = an ? "Zurück" : "Kinderwelt";
+      const t = an ? heroKinder : heroNormal;
+      Object.entries(heroEl).forEach(([k, el]) => { el.innerHTML = t[k]; });
+      zeigeKategorie(an ? "kinder" : "alle");
+      try { history.replaceState(null, "", an ? "#kinder" : location.pathname + location.search); } catch (_) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    kidsBtn.addEventListener("click", () => setzeKinderwelt(!document.body.classList.contains("kids")));
+    heroEl.btn.addEventListener("click", e => {
+      if (!document.body.classList.contains("kids")) return;
+      e.preventDefault();
+      zeigeKategorie("kinder");
+      document.getElementById("produkte").scrollIntoView({ behavior: "smooth" });
+    });
+    if (location.hash === "#kinder") setzeKinderwelt(true);
+
+    // ---------- Animationen ----------
+    (function () {
+      const root = document.documentElement;
+      const tk = document.getElementById("ticker");
+      if (tk && produkte.length) {
+        const tile = (p, dup) => `<a class="tk" href="#produkte"${dup ? ' tabindex="-1" aria-hidden="true"' : ""}><span class="tk-img"><img src="${esc(p.bild)}" alt="" loading="lazy"></span><span class="tk-row"><span class="tk-name">${esc(p.name)}</span><span class="tk-price">${esc(p.preis)}</span></span></a>`;
+        tk.innerHTML = produkte.map(p => tile(p, false)).join("") + produkte.map(p => tile(p, true)).join("");
+      }
+      if (!root.classList.contains("anim")) return;
+      document.querySelectorAll(".hero .eyebrow, .hero h1, .hero-bottom > *").forEach((el, i) => {
+        el.setAttribute("data-hero", ""); el.style.setProperty("--d", (i * 130) + "ms");
+      });
+      const groups = [".section-head", ".about-body > p", ".fact", ".range-list li", ".filters", ".product", ".contact-grid > div", "footer .wrap > *"];
+      const els = [];
+      groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
+        const sib = [...el.parentElement.children].filter(c => c.matches(sel));
+        const i = sib.indexOf(el);
+        el.style.setProperty("--d", (sel === ".product" ? (i % 2) * 110 : Math.min(i, 5) * 90) + "ms");
+        el.setAttribute("data-rv", "");
+        els.push(el);
+      }));
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+        els.forEach(el => io.observe(el));
+      } else els.forEach(el => el.classList.add("in"));
+      const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
+      const intro = document.getElementById("intro");
+      if (intro) {
+        let done = false;
+        const finish = () => { if (done) return; done = true; intro.classList.add("out"); ready(); setTimeout(() => intro.remove(), 800); };
+        setTimeout(finish, 2000);
+        intro.addEventListener("click", finish);
+      } else ready();
+    })();
+
+    // Handy-Menü
+    const burger = document.querySelector(".burger");
+    const menu = document.getElementById("menu");
+    burger.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+    });
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      menu.classList.remove("open");
+      burger.setAttribute("aria-expanded", false);
+    }));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
