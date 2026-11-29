@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Retail Shop LGLL – Werbevideo 6 (Schätz den Preis)</title>
+<style>
+  /* Werbevideo 6: Ratespiel „Schätz den Preis!“, 1080×1920, 25.5 s.
+     4 Runden: Produkt → Tipps der Zuschauer → Countdown 3-2-1 → Preis-Stempel. Ton: audio_preis.py */
+  @font-face { font-family: "AN"; src: url(fonts/Anton-Regular.ttf); }
+  @font-face { font-family: "HG"; font-weight: 500; src: url(fonts/HankenGrotesk-500.ttf); }
+  @font-face { font-family: "HG"; font-weight: 600; src: url(fonts/HankenGrotesk-600.ttf); }
+  @font-face { font-family: "SM"; font-weight: 700; src: url(fonts/SpaceMono-Bold.ttf); }
+  :root { --k: #0b0b0b; --w: #ffffff; --bg: #f0efeb; --r: #d52b1e; --g: #6f6f6f; --emoji: "Noto Color Emoji"; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--k); font-family: "HG", var(--emoji), sans-serif; }
+  .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+  .an { font-family: "AN", Impact, sans-serif; text-transform: uppercase; line-height: .9; }
+  .sm { font-family: "SM", monospace; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+
+  /* Intro */
+  #intro { background: var(--k); color: var(--w); }
+  #intro .lines { position: absolute; left: 0; right: 0; top: 520px; text-align: center; }
+  #intro .lines div { font-size: 250px; }
+  #intro .lines .mask { padding-top: .14em; margin-top: -.14em; }
+  #intro .lines div.red { color: var(--r); }
+  #intro .q { position: absolute; font-family: "AN"; color: rgba(255,255,255,.14); font-size: 220px; }
+  #intro .sub { position: absolute; left: 0; right: 0; top: 1420px; text-align: center; font-size: 30px; color: #bdbdbd; }
+
+  /* Runden */
+  .round { background: var(--bg); }
+  .round .top { position: absolute; top: 140px; left: 80px; right: 80px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: var(--k); }
+  .round .dots { display: flex; gap: 10px; }
+  .round .dots i { width: 46px; height: 8px; border-radius: 4px; background: rgba(0,0,0,.15); display: block; }
+  .round .dots i.on { background: var(--k); }
+  .round .card { position: absolute; left: 150px; top: 270px; width: 780px; height: 975px; background: var(--w); padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.18); }
+  .round .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .round .name { position: absolute; left: 150px; top: 1275px; font-weight: 600; font-size: 46px; color: var(--k); }
+  .round .ask { position: absolute; left: 150px; top: 1345px; font-size: 30px; color: var(--g); }
+  .guess { position: absolute; z-index: 5; background: var(--w); color: var(--k); font-weight: 600; font-size: 44px; padding: 16px 26px 20px; border-radius: 26px; box-shadow: 0 14px 30px rgba(0,0,0,.18); opacity: 0; white-space: nowrap; }
+  .guess::after { content: ""; position: absolute; left: 50%; top: 52%; width: 0; height: 6px; background: var(--r); transform: translate(-50%, -50%) rotate(-8deg); border-radius: 3px; }
+  .guess.x::after { width: calc(100% - 20px); }
+  .timer { position: absolute; left: 50%; top: 1440px; width: 250px; height: 250px; margin-left: -125px; z-index: 6; opacity: 0; }
+  .timer svg { width: 250px; height: 250px; transform: rotate(-90deg); }
+  .timer b { position: absolute; inset: 0; display: grid; place-items: center; font-family: "AN"; font-weight: 400; font-size: 140px; color: var(--k); }
+  .stamp { position: absolute; left: 50%; top: 1420px; z-index: 8; transform-origin: 50% 50%; opacity: 0; white-space: nowrap;
+           background: var(--r); color: var(--w); padding: 26px 46px 20px; box-shadow: 0 24px 60px rgba(213,43,30,.35); }
+  .stamp .k { font-size: 32px; display: block; margin-bottom: 6px; }
+  .stamp .v { font-size: 190px; display: block; }
+  .flash { position: absolute; inset: 0; background: var(--w); opacity: 0; z-index: 9; pointer-events: none; }
+
+  /* Schluss */
+  #outro { background: var(--k); color: var(--w); }
+  #outro .big { position: absolute; left: 0; right: 0; text-align: center; }
+  #outro .b1 { top: 360px; font-size: 140px; }
+  #outro .b2 { top: 500px; font-size: 330px; color: var(--r); }
+  #outro .url { position: absolute; left: 50%; top: 950px; transform: translateX(-50%); background: var(--w); color: var(--k); font-weight: 600; font-size: 74px; padding: 22px 44px 28px; white-space: nowrap; }
+  #outro .chips { position: absolute; left: 0; right: 0; top: 1160px; display: flex; justify-content: center; gap: 16px; }
+  #outro .chips span { font-size: 28px; border: 3px solid var(--w); padding: 14px 22px; }
+  #outro .chips span.red { background: var(--r); border-color: var(--r); }
+  #outro .row { position: absolute; left: 0; right: 0; top: 1350px; display: flex; justify-content: center; gap: 16px; }
+  #outro .row div { width: 220px; text-align: center; }
+  #outro .row img { width: 220px; height: 275px; object-fit: cover; display: block; }
+  #outro .row span { display: block; margin-top: 10px; font-size: 24px; }
+  .mask { overflow: hidden; display: block; }
+  .mask > span { display: block; }
+  #fade { position: absolute; inset: 0; background: var(--k); opacity: 0; z-index: 90; }
+</style>
+</head>
+<body>
+
+<section class="scene" id="intro">
+  <div class="q" style="left:60px;top:180px">?</div><div class="q" style="left:820px;top:300px">?</div>
+  <div class="q" style="left:110px;top:1500px">?</div><div class="q" style="left:860px;top:1380px">?</div>
+  <div class="lines an">
+    <div class="mask"><span>Schätz</span></div>
+    <div class="mask"><span>den</span></div>
+    <div class="mask red"><span>Preis!</span></div>
+  </div>
+  <div class="sub sm">Retail Shop LGLL · 4 Runden</div>
+</section>
+
+<div id="rounds"></div>
+
+<section class="scene" id="outro">
+  <div class="big b1 an"><span class="mask"><span>Alles ab</span></span></div>
+  <div class="big b2 an"><span class="mask"><span>CHF 5.–</span></span></div>
+  <div class="url" id="url">retailshoplgll.ch</div>
+  <div class="chips sm" id="chips"><span>10 Styles</span><span class="red">Nur Schweiz</span><span>Nur TWINT</span></div>
+  <div class="row" id="row"></div>
+</section>
+
+<div id="fade"></div>
+
+<script>
+  const FPS = 30, DURATION = 25.5;
+  const B = "../website/bilder/";
+  const RUNDEN = [
+    { name: "Camo-Langarmshirt „Hello“", bild: "camo-shirt-lila.jpg",        preis: "18", tipps: ["CHF 45?", "CHF 60?", "CHF 35?"] },
+    { name: "Sneaker „Street“",          bild: "sneaker-bunt.jpg",           preis: "30", tipps: ["CHF 90?", "CHF 120?", "CHF 70?"] },
+    { name: "Rugby-Polo „Rich Soul“",    bild: "rugby-polo-creme.jpg",       preis: "15", tipps: ["CHF 50?", "CHF 40?", "CHF 65?"] },
+    { name: "Strickmütze „Graffiti“",    bild: "muetze-graffiti.jpg",        preis: "5",  tipps: ["CHF 25?", "CHF 20?", "CHF 30?"] },
+  ];
+  const R0 = 2.6, RD = 4.6, T_OUT = R0 + RUNDEN.length * RD;   // 21.0
+  const GPOS = [[70, 420, -6], [640, 560, 5], [90, 980, 4]];  // Tipp-Blasen: x, y, Drehung
+
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const eOut = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  const eInOut = x => x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2;
+  const eBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  $("#rounds").innerHTML = RUNDEN.map((r, i) => `
+    <section class="scene round" id="r${i}">
+      <div class="top sm"><span>Runde ${i + 1} / ${RUNDEN.length}</span><span class="dots">${RUNDEN.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</span></div>
+      <div class="card"><img src="${B + r.bild}" alt=""></div>
+      <div class="name">${r.name}</div>
+      <div class="ask">Was denkst du? 🤔</div>
+      ${r.tipps.map((g, k) => `<div class="guess" style="left:${GPOS[k][0]}px;top:${GPOS[k][1]}px">${g}</div>`).join("")}
+      <div class="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#e2e0da" stroke-width="8"/><circle class="ring" cx="50" cy="50" r="44" fill="none" stroke="#0b0b0b" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg><b>3</b></div>
+      <div class="stamp an"><span class="k sm">Nur</span><span class="v">CHF ${r.preis}.–</span></div>
+      <div class="flash"></div>
+    </section>`).join("");
+  $("#row").innerHTML = RUNDEN.map(r => `<div><img src="${B + r.bild}" alt=""><span class="sm">CHF ${r.preis}.–</span></div>`).join("");
+
+  const ORDER = ["intro", ...RUNDEN.map((_, i) => "r" + i), "outro"];
+  const START = { intro: 0, outro: T_OUT }; RUNDEN.forEach((_, i) => START["r" + i] = R0 + i * RD);
+
+  function render(t) {
+    ORDER.forEach((id, i) => {
+      const el = document.getElementById(id), a = START[id], nb = ORDER[i + 1] ? START[ORDER[i + 1]] : 99;
+      const vis = t >= a - .35 && t < nb + .02;
+      el.style.display = vis ? "block" : "none"; if (!vis) return;
+      el.style.zIndex = i + 1;
+      const p = i === 0 ? 1 : eInOut(seg(t, a - .35, a));
+      el.style.transform = `translateY(${((1 - p) * 1920).toFixed(1)}px)`;
+    });
+
+    // Intro
+    $$("#intro .lines .mask > span").forEach((s, i) => {
+      const p = seg(t, .15 + i * .22, .55 + i * .22);
+      s.style.transform = `translateY(${((1 - eOut(p)) * 110).toFixed(2)}%) scale(${(1.25 - .25 * eOut(p)).toFixed(3)})`;
+    });
+    $$("#intro .q").forEach((q, i) => { q.style.transform = `translateY(${(Math.sin(t * 2 + i) * 20).toFixed(1)}px) rotate(${(Math.sin(t * 1.3 + i) * 12).toFixed(1)}deg)`; });
+    $("#intro .sub").style.opacity = eOut(seg(t, .9, 1.4));
+
+    // Runden
+    RUNDEN.forEach((r, i) => {
+      const a = R0 + i * RD, el = document.getElementById("r" + i);
+      const cin = seg(t, a - .2, a + .35);
+      $(".card", el).style.transform = `translateY(${((1 - eOut(cin)) * 120).toFixed(1)}px) rotate(${((1 - eOut(cin)) * 4 + Math.sin(t * 1.4) * .4).toFixed(2)}deg)`;
+      $$(".guess", el).forEach((g, k) => {
+        const p = seg(t, a + .45 + k * .3, a + .8 + k * .3);
+        const out = seg(t, a + 3.35, a + 3.7);
+        g.style.opacity = ((p > 0 ? 1 : 0) * (1 - out)).toFixed(3);
+        g.style.transform = `scale(${(p === 0 ? .4 : .4 + .6 * eBack(p)).toFixed(3)}) rotate(${GPOS[k][2]}deg)`;
+        g.classList.toggle("x", t >= a + 3.0);
+      });
+      // Countdown 3-2-1
+      const c0 = a + 1.55, step = .48;
+      const tm = $(".timer", el), on = t >= c0 && t < a + 3.0;
+      tm.style.opacity = on ? 1 : 0;
+      if (on) {
+        const k = Math.min(2, Math.floor((t - c0) / step));
+        $("b", tm).textContent = String(3 - k);
+        const pk = seg(t, c0 + k * step, c0 + k * step + .18);
+        tm.style.transform = `scale(${(1.25 - .25 * eOut(pk)).toFixed(3)})`;
+        $(".ring", tm).style.strokeDashoffset = seg(t, c0, c0 + 3 * step).toFixed(3);
+      }
+      // Preis-Stempel
+      const sp = seg(t, a + 3.0, a + 3.28);
+      const st = $(".stamp", el);
+      st.style.opacity = sp > 0 ? 1 : 0;
+      st.style.transform = `translateX(-50%) scale(${(sp === 0 ? 2.4 : 2.4 - 1.4 * eOut(sp)).toFixed(3)}) rotate(${(-6 + 6 * (1 - eOut(sp))).toFixed(2)}deg)`;
+      $(".flash", el).style.opacity = (t >= a + 3.0 && t < a + 3.08 ? .7 : 0);
+      // leichtes Wackeln beim Aufprall
+      const shake = t >= a + 3.18 && t < a + 3.4 ? Math.sin((t - a) * 90) * 6 * (1 - seg(t, a + 3.18, a + 3.4)) : 0;
+      el.querySelector(".card").style.marginLeft = shake.toFixed(1) + "px";
+    });
+
+    // Schluss
+    $$("#outro .mask > span").forEach((s, i) => {
+      const p = seg(t, T_OUT + .15 + i * .2, T_OUT + .6 + i * .2);
+      s.style.transform = `translateY(${((1 - eOut(p)) * 110).toFixed(2)}%)`;
+    });
+    const u = seg(t, T_OUT + .75, T_OUT + 1.2);
+    $("#url").style.opacity = u > 0 ? 1 : 0;
+    $("#url").style.transform = `translateX(-50%) scale(${(u === 0 ? .6 : .6 + .4 * eBack(u)).toFixed(3)})`;
+    $$("#chips span").forEach((c, i) => { const q = seg(t, T_OUT + 1.0 + i * .12, T_OUT + 1.4 + i * .12); c.style.opacity = q; c.style.transform = `translateY(${((1 - eOut(q)) * 24).toFixed(1)}px)`; });
+    $$("#row > div").forEach((d, i) => { const q = seg(t, T_OUT + 1.35 + i * .1, T_OUT + 1.8 + i * .1); d.style.opacity = q; d.style.transform = `translateY(${((1 - eOut(q)) * 40).toFixed(1)}px)`; });
+    $("#fade").style.opacity = eInOut(seg(t, DURATION - .45, DURATION - .02)).toFixed(3);
+  }
+
+  window.render = render; window.FPS = FPS; window.DURATION = DURATION;
+  window.ready = Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })),
+  ]).then(() => Promise.all(["AN", "HG", "SM"].map(f => document.fonts.load(`80px ${f}`)))).then(() => render(0));
+</script>
+</body>
+</html>
