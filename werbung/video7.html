@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Retail Shop LGLL – Werbevideo 7 (Was kostet der Look?)</title>
+<style>
+  /* Werbevideo 7: 3 Outfits als Flatlay, Kassenzettel druckt die Preise, 1080×1920, 24.5 s. Ton: audio_outfit.py */
+  @font-face { font-family: "AN"; src: url(fonts/Anton-Regular.ttf); }
+  @font-face { font-family: "HG"; font-weight: 600; src: url(fonts/HankenGrotesk-600.ttf); }
+  @font-face { font-family: "SM"; font-weight: 400; src: url(fonts/SpaceMono-Regular.ttf); }
+  @font-face { font-family: "SM"; font-weight: 700; src: url(fonts/SpaceMono-Bold.ttf); }
+  @font-face { font-family: "IS"; src: url(fonts/InstrumentSerif-Regular.ttf); }
+  :root { --k: #0b0b0b; --w: #ffffff; --r: #d52b1e; --paper: #fbfaf6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #cfccc6; font-family: "HG", sans-serif; }
+  #concrete { position: absolute; inset: 0; }
+  .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+  .an { font-family: "AN", Impact, sans-serif; text-transform: uppercase; line-height: .9; }
+  .sm { font-family: "SM", monospace; }
+
+  /* Intro / Outro */
+  .dark { background: rgba(11,11,11,.94); color: var(--w); }
+  #intro .l { position: absolute; left: 0; right: 0; text-align: center; }
+  #intro .l1 { top: 600px; font-size: 200px; }
+  #intro .l2 { top: 880px; font-family: "IS"; font-size: 130px; line-height: 1; text-transform: none; }
+  #intro .rc { position: absolute; left: 50%; top: 1150px; width: 300px; margin-left: -150px; background: var(--paper); color: var(--k); padding: 26px 24px 40px; font-size: 22px; line-height: 1.6;
+               clip-path: polygon(0 0,100% 0,100% calc(100% - 14px),93% 100%,86% calc(100% - 14px),79% 100%,72% calc(100% - 14px),65% 100%,58% calc(100% - 14px),51% 100%,44% calc(100% - 14px),37% 100%,30% calc(100% - 14px),23% 100%,16% calc(100% - 14px),9% 100%,2% calc(100% - 14px),0 100%); }
+  #intro .rc b { display: flex; justify-content: space-between; }
+  .mask { overflow: hidden; display: block; padding-top: .1em; margin-top: -.1em; }
+  .mask > span { display: block; }
+
+  /* Outfit-Szenen */
+  .of .top { position: absolute; top: 120px; left: 70px; right: 70px; display: flex; justify-content: space-between; align-items: center; z-index: 9; }
+  .of .top .t { font-size: 30px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: var(--k); color: var(--w); padding: 10px 18px; }
+  .of .top .n { font-size: 26px; font-weight: 700; letter-spacing: .14em; color: var(--k); }
+  .of .name { position: absolute; top: 185px; left: 70px; z-index: 9; font-size: 120px; color: var(--k); }
+  .card { position: absolute; background: var(--w); padding: 14px 14px 60px; box-shadow: 0 30px 60px rgba(0,0,0,.28); opacity: 0; transform-origin: 50% 50%; }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .lbl { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; font-family: "SM"; font-weight: 700; font-size: 22px; color: var(--k); }
+  .card .tag { position: absolute; top: -18px; right: -18px; background: var(--r); color: var(--w); font-family: "AN"; font-size: 44px; padding: 8px 16px 4px; transform: rotate(8deg); box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+  .slot { position: absolute; left: 190px; width: 700px; height: 34px; top: 1176px; border-radius: 17px; background: #1a1a1a; z-index: 7; box-shadow: inset 0 -6px 0 #000; }
+  .receipt { position: absolute; left: 230px; width: 620px; top: 1192px; z-index: 6; overflow: hidden; height: 0; filter: drop-shadow(0 20px 30px rgba(0,0,0,.25)); }
+  .receipt .paper { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: var(--paper); color: #1a1a1a; padding: 34px 40px 0; font-family: "SM"; font-size: 25px; line-height: 1.55;
+    clip-path: polygon(0 0,100% 0,100% calc(100% - 16px),95% 100%,90% calc(100% - 16px),85% 100%,80% calc(100% - 16px),75% 100%,70% calc(100% - 16px),65% 100%,60% calc(100% - 16px),55% 100%,50% calc(100% - 16px),45% 100%,40% calc(100% - 16px),35% 100%,30% calc(100% - 16px),25% 100%,20% calc(100% - 16px),15% 100%,10% calc(100% - 16px),5% 100%,0 calc(100% - 16px)); }
+  .receipt .h { text-align: center; font-weight: 700; letter-spacing: .12em; }
+  .receipt .s { text-align: center; color: #777; font-size: 20px; }
+  .receipt .dash { border-top: 3px dashed #bbb; margin: 14px 0; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 20px; }
+  .receipt .row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .receipt .tot { display: flex; justify-content: space-between; font-weight: 700; font-size: 40px; margin-top: 4px; }
+  .receipt .tot b { color: var(--r); }
+  .receipt .bar { height: 54px; margin: 18px 30px 0; background: repeating-linear-gradient(90deg,#1a1a1a 0 3px,transparent 3px 6px,#1a1a1a 6px 10px,transparent 10px 12px,#1a1a1a 12px 13px,transparent 13px 18px); }
+
+  #outro .a { position: absolute; left: 0; right: 0; text-align: center; }
+  #outro .a1 { top: 330px; font-family: "IS"; font-size: 120px; line-height: 1; text-transform: none; }
+  #outro .a2 { top: 470px; font-size: 300px; color: var(--r); }
+  #outro .url { position: absolute; left: 50%; top: 860px; transform: translateX(-50%); background: var(--w); color: var(--k); font-weight: 600; font-size: 74px; padding: 22px 44px 28px; white-space: nowrap; }
+  #outro .chips { position: absolute; left: 0; right: 0; top: 1070px; display: flex; justify-content: center; gap: 16px; }
+  #outro .chips span { font-family: "SM"; font-weight: 700; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; border: 3px solid var(--w); padding: 14px 22px; }
+  #outro .chips span.red { background: var(--r); border-color: var(--r); }
+  #outro .looks { position: absolute; left: 0; right: 0; top: 1260px; display: flex; justify-content: center; gap: 24px; }
+  #outro .looks div { width: 290px; background: var(--paper); color: var(--k); padding: 20px; font-family: "SM"; font-size: 22px; }
+  #outro .looks b { display: block; font-family: "AN"; font-weight: 400; font-size: 58px; color: var(--r); margin-top: 6px; }
+  #fade { position: absolute; inset: 0; background: var(--k); opacity: 0; z-index: 90; }
+</style>
+</head>
+<body>
+<canvas id="concrete" width="1080" height="1920"></canvas>
+
+<section class="scene dark" id="intro">
+  <div class="l l1 an"><span class="mask"><span>3 Outfits.</span></span></div>
+  <div class="l l2"><span class="mask"><span>Was kostet der Look?</span></span></div>
+  <div class="rc sm" id="rc0"><b><span>Shirt</span><span>??.??</span></b><b><span>Sneaker</span><span>??.??</span></b><b><span>Cap</span><span>??.??</span></b><b><span>TOTAL</span><span>???</span></b></div>
+</section>
+
+<div id="outfits"></div>
+
+<section class="scene dark" id="outro">
+  <div class="a a1"><span class="mask"><span>Kompletter Look ab</span></span></div>
+  <div class="a a2 an"><span class="mask"><span>CHF 25.–</span></span></div>
+  <div class="url" id="url">retailshoplgll.ch</div>
+  <div class="chips" id="chips"><span>10 Styles</span><span class="red">Nur Schweiz</span><span>Nur TWINT</span></div>
+  <div class="looks" id="looks"></div>
+</section>
+<div id="fade"></div>
+
+<script>
+  const FPS = 30, DURATION = 25.2;
+  const B = "../website/bilder/";
+  const OUTFITS = [
+    { name: "Street", items: [
+      { n: "Shirt Scream",       p: 15, img: "langarmshirt-scream-schwarz.jpg", x: 70,  y: 330, w: 520, h: 640, r: -5 },
+      { n: "Cap LA Rose",        p: 8,  img: "cap-la-rose-schwarz.jpg",         x: 640, y: 300, w: 360, h: 420, r: 4 },
+      { n: "Sneaker Street",     p: 30, img: "sneaker-bunt.jpg",                x: 560, y: 650, w: 440, h: 500, r: 6 } ] },
+    { name: "College", items: [
+      { n: "Polo Rich Soul",     p: 15, img: "rugby-polo-creme.jpg",            x: 70,  y: 330, w: 520, h: 640, r: 4 },
+      { n: "Beanie Graffiti",    p: 5,  img: "muetze-graffiti.jpg",             x: 640, y: 300, w: 360, h: 420, r: -4 },
+      { n: "Skate-Sneaker Rope", p: 35, img: "skate-sneaker-schwarz.jpg",       x: 560, y: 650, w: 440, h: 500, r: -6 } ] },
+    { name: "Kids", items: [
+      { n: "Shirt Have passion", p: 10, img: "langarmshirt-have-passion.jpg",   x: 70,  y: 330, w: 520, h: 640, r: -4 },
+      { n: "Beanie Graffiti",    p: 5,  img: "muetze-graffiti.jpg",             x: 640, y: 300, w: 360, h: 420, r: 5 },
+      { n: "Hose Extraordinary", p: 10, img: "hose-extraordinary-kinder.jpg",   x: 560, y: 650, w: 440, h: 500, r: 5 } ] },
+  ];
+  const O0 = 2.6, OD = 5.4, T_OUT = O0 + OUTFITS.length * OD;   // 18.8
+  const total = o => o.items.reduce((s, i) => s + i.p, 0);
+
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const eOut = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  const eInOut = x => x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2;
+  const eBack = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Beton-Hintergrund
+  (function () {
+    const c = $("#concrete"), g = c.getContext("2d");
+    const grd = g.createRadialGradient(540, 760, 200, 540, 960, 1300); grd.addColorStop(0, "#dedbd5"); grd.addColorStop(1, "#b9b5ae");
+    g.fillStyle = grd; g.fillRect(0, 0, 1080, 1920);
+    const img = g.getImageData(0, 0, 1080, 1920); let s = 99;
+    for (let i = 0; i < img.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = (s % 30) - 15; img.data[i] += v; img.data[i + 1] += v; img.data[i + 2] += v; }
+    g.putImageData(img, 0, 0);
+    g.globalAlpha = .05; g.fillStyle = "#000";
+    for (let k = 0; k < 260; k++) { s = (s * 1103515245 + 12345) & 0x7fffffff; const x = s % 1080; s = (s * 1103515245 + 12345) & 0x7fffffff; const y = s % 1920; g.beginPath(); g.arc(x, y, 1 + (s % 4), 0, 7); g.fill(); }
+  })();
+
+  $("#outfits").innerHTML = OUTFITS.map((o, i) => `
+    <section class="scene of" id="o${i}">
+      <div class="top sm"><span class="t">Look ${i + 1} / ${OUTFITS.length}</span><span class="n">RETAIL SHOP LGLL</span></div>
+      <div class="name an"><span class="mask"><span>${o.name}</span></span></div>
+      ${o.items.map(it => `<div class="card" style="left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px"><img src="${B + it.img}" alt=""><div class="lbl"><span>${it.n}</span></div><div class="tag">${it.p}.–</div></div>`).join("")}
+      <div class="slot"></div>
+      <div class="receipt"><div class="paper">
+        <div class="h">RETAIL SHOP LGLL</div><div class="s">LOOK ${i + 1} · ${o.name.toUpperCase()}</div><div class="dash"></div>
+        ${o.items.map(it => `<div class="row"><span>1× ${it.n}</span><span>${it.p}.00</span></div>`).join("")}
+        <div class="dash"></div><div class="tot"><span>TOTAL</span><b>CHF ${total(o)}.–</b></div>
+        <div class="s">Lieferung nur CH · Bezahlung TWINT</div><div class="bar"></div>
+      </div></div>
+    </section>`).join("");
+  $("#looks").innerHTML = OUTFITS.map(o => `<div>Look ${o.name}<b>CHF ${total(o)}.–</b></div>`).join("");
+
+  const ORDER = ["intro", ...OUTFITS.map((_, i) => "o" + i), "outro"];
+  const START = { intro: 0, outro: T_OUT }; OUTFITS.forEach((_, i) => START["o" + i] = O0 + i * OD);
+
+  function render(t) {
+    ORDER.forEach((id, i) => {
+      const el = document.getElementById(id), a = START[id], nb = ORDER[i + 1] ? START[ORDER[i + 1]] : 99;
+      const vis = t >= a - .4 && t < nb + .02;
+      el.style.display = vis ? "block" : "none"; if (!vis) return;
+      el.style.zIndex = i + 1;
+      const p = i === 0 ? 1 : eInOut(seg(t, a - .4, a));
+      el.style.clipPath = `inset(0 0 0 ${((1 - p) * 100).toFixed(2)}%)`;
+      const cov = ORDER[i + 1] ? eInOut(seg(t, nb - .4, nb)) : 0;
+      el.style.transform = `translateX(${(-cov * 200).toFixed(1)}px)`;
+    });
+
+    // Intro
+    $$("#intro .mask > span").forEach((s, i) => { s.style.transform = `translateY(${((1 - eOut(seg(t, .15 + i * .3, .75 + i * .3))) * 110).toFixed(2)}%)`; });
+    const rc = seg(t, .9, 1.6);
+    $("#rc0").style.transform = `translateY(${((1 - eOut(rc)) * 300).toFixed(1)}px) rotate(${(-4 + Math.sin(t * 2) * 1.5).toFixed(2)}deg)`;
+    $("#rc0").style.opacity = rc > 0 ? 1 : 0;
+
+    // Outfits
+    OUTFITS.forEach((o, i) => {
+      const a = O0 + i * OD, el = document.getElementById("o" + i);
+      $(".name .mask > span", el).style.transform = `translateY(${((1 - eOut(seg(t, a + .05, a + .6))) * 110).toFixed(2)}%)`;
+      $$(".card", el).forEach((c, k) => {
+        const it = o.items[k], d = a + .45 + k * .55, p = seg(t, d, d + .45);
+        c.style.opacity = p > 0 ? 1 : 0;
+        const s = 1.35 - .35 * eOut(p);
+        c.style.transform = `translateY(${((1 - eOut(p)) * -260).toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${(it.r + (1 - eOut(p)) * 10).toFixed(2)}deg)`;
+        c.style.boxShadow = `0 ${(30 + (1 - p) * 60).toFixed(0)}px ${(60 + (1 - p) * 60).toFixed(0)}px rgba(0,0,0,${(.28 - .12 * (1 - p)).toFixed(2)})`;
+        const tg = $(".tag", c), tp = seg(t, d + .3, d + .55);
+        tg.style.transform = `rotate(8deg) scale(${(tp === 0 ? 0 : eBack(tp)).toFixed(3)})`;
+      });
+      // Kassenzettel: druckt Zeile für Zeile
+      const pr = $(".receipt", el);
+      const pts = [[a + .3, 120], [a + 1.0, 175], [a + 1.55, 215], [a + 2.1, 255], [a + 3.3, 370], [a + 3.9, 470], [a + 4.4, 640]];
+      let hgt = 0;
+      for (let k = 0; k < pts.length; k++) {
+        const [tt, hh] = pts[k], prev = k ? pts[k - 1][1] : 0;
+        hgt = t < tt ? hgt : prev + (hh - prev) * eOut(seg(t, tt, tt + .35));
+        if (t < tt) break;
+      }
+      pr.style.height = hgt.toFixed(1) + "px";
+      const tot = $(".tot", el), tp = seg(t, a + 3.3, a + 3.6);
+      tot.style.transform = `scale(${(1 + .25 * Math.sin(tp * Math.PI)).toFixed(3)})`;
+      tot.style.transformOrigin = "100% 50%";
+    });
+
+    // Outro
+    $$("#outro .mask > span").forEach((s, i) => { s.style.transform = `translateY(${((1 - eOut(seg(t, T_OUT + .1 + i * .25, T_OUT + .7 + i * .25))) * 110).toFixed(2)}%)`; });
+    const u = seg(t, T_OUT + .8, T_OUT + 1.25);
+    $("#url").style.opacity = u > 0 ? 1 : 0;
+    $("#url").style.transform = `translateX(-50%) scale(${(u === 0 ? .6 : .6 + .4 * eBack(u)).toFixed(3)})`;
+    $$("#chips span").forEach((c, i) => { const q = seg(t, T_OUT + 1.05 + i * .12, T_OUT + 1.45 + i * .12); c.style.opacity = q; c.style.transform = `translateY(${((1 - eOut(q)) * 24).toFixed(1)}px)`; });
+    $$("#looks div").forEach((d, i) => { const q = seg(t, T_OUT + 1.4 + i * .15, T_OUT + 1.85 + i * .15); d.style.opacity = q; d.style.transform = `translateY(${((1 - eOut(q)) * 50).toFixed(1)}px) rotate(${[-3, 2, -2][i]}deg)`; });
+    $("#fade").style.opacity = eInOut(seg(t, DURATION - .45, DURATION - .02)).toFixed(3);
+  }
+
+  window.render = render; window.FPS = FPS; window.DURATION = DURATION;
+  window.ready = Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })),
+  ]).then(() => Promise.all(["AN", "HG", "SM", "IS"].map(f => document.fonts.load(`80px ${f}`)))).then(() => render(0));
+</script>
+</body>
+</html>
