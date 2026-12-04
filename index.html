@@ -317,6 +317,29 @@
     html.anim .ticker-track { translate: var(--tx, 0px) 0; }
     @media (prefers-reduced-motion: reduce) { .scroll-bar { display: none; } }
 
+    /* Hover-Effekte (Ideen von Gemini) */
+    .logo, .footer-logo { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+    .logo:hover, .footer-logo:hover { transform: scale(1.03); }
+    .menu a::after { transition: width .28s cubic-bezier(.2,.8,.2,1); }
+    .btn { transition: background .22s, color .22s, transform .22s cubic-bezier(.2,.8,.2,1); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(.99); }
+    .size, .filter, .kids-btn { transition: border-color .18s, background .18s, color .18s, transform .18s; }
+    .size:hover, .filter:hover, .kids-btn:hover { transform: translateY(-1px); }
+    #checkout::backdrop { backdrop-filter: blur(2px); }
+    @media (hover: hover) {
+      .fact { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+      .fact:hover { transform: translateY(-3px); }
+      .range-list li { transition: padding-left .3s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+      .range-list li:hover { padding-left: 10px; border-bottom-color: var(--fg); }
+      .range-list .idx { transition: color .25s; }
+      .range-list li:hover .idx { color: var(--fg); }
+      .product { position: relative; --mx: 50%; --my: 50%; }
+      .product::before { content: ""; position: absolute; inset: -12px; pointer-events: none; opacity: 0; z-index: -1;
+        background: radial-gradient(320px circle at var(--mx) var(--my), rgba(128,128,128,.12), transparent 70%); transition: opacity .35s ease; }
+      .product:hover::before { opacity: 1; }
+    }
+
     /* Bestellung / Kasse */
     button.btn { font-family: inherit; cursor: pointer; }
     #checkout {
@@ -835,6 +858,11 @@
         const msg = card.querySelector(".order-msg");
         const groups = [...card.querySelectorAll(".sizes")];
         const chosen = {};
+        card.addEventListener("pointermove", e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+        });
         groups.forEach(g => g.querySelectorAll(".size").forEach(btn => btn.addEventListener("click", () => {
           g.querySelectorAll(".size").forEach(b => b.setAttribute("aria-pressed", "false"));
           btn.setAttribute("aria-pressed", "true");
