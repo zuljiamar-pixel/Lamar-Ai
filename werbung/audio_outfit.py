@@ -5,6 +5,7 @@ import numpy as np
 from scipy.signal import lfilter, butter
 from piper import PiperVoice
 from piper.config import SynthesisConfig
+from voice_fx import SPEAKER_ID, LENGTH_SCALE, polish
 
 SR = 44100; DUR = 25.2; N = int(SR * DUR)
 rng = np.random.default_rng(21)
@@ -97,7 +98,7 @@ place(fx, chaching(), T_OUT + .85, .8)
 
 # Sprecher
 voice = PiperVoice.load(sys.argv[1])
-cfg = SynthesisConfig(length_scale=0.95, noise_scale=0.6, noise_w_scale=0.7)
+cfg = SynthesisConfig(speaker_id=SPEAKER_ID, length_scale=LENGTH_SCALE, noise_scale=0.667, noise_w_scale=0.8)
 LINES = [(0.3, "Drei Autfits. Was kostet der Look?")]
 for i, (q, a) in enumerate([("Autfit eins: Street.", "Zusammen nur dreiundfünfzig Franken."),
                             ("Autfit zwei: Kolledsch.", "Nur fünfundfünfzig Franken."),
@@ -115,7 +116,7 @@ for at, text in LINES:
     nz = np.nonzero(np.abs(x) > .01)[0]; x = x[max(0, nz[0] - 200):nz[-1] + 2000]
     start = max(at, prev + .1); place(vo, x, start); prev = start + len(x) / SR
     print(f"{start:6.2f}–{prev:6.2f}  {text}")
-vo = hp(vo, 90); vo = vo / (np.abs(vo).max() + 1e-9) * .9
+vo = polish(vo)
 
 ev = np.convolve(np.abs(vo), np.ones(int(SR * .25)) / int(SR * .25), mode="same")
 duck = 1 - .5 * np.clip(ev / (ev.max() + 1e-9) * 3, 0, 1)

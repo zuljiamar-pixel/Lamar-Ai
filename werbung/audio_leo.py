@@ -6,6 +6,7 @@ import numpy as np
 from scipy.signal import lfilter, butter
 from piper import PiperVoice
 from piper.config import SynthesisConfig
+from voice_fx import SPEAKER_ID, LENGTH_SCALE, polish
 
 SR = 44100
 DUR = 26.5
@@ -158,7 +159,7 @@ place(fx, sparkle(), 15.35)
 # ---------- Sprecher ----------
 model = sys.argv[1]
 voice = PiperVoice.load(model)
-cfg = SynthesisConfig(length_scale=0.98, noise_scale=0.6, noise_w_scale=0.7)
+cfg = SynthesisConfig(speaker_id=SPEAKER_ID, length_scale=LENGTH_SCALE, noise_scale=0.667, noise_w_scale=0.8)
 LINES = [
     (0.3,  "Das ist Leo."),
     (1.55, "Jeden Tag lachen alle über seine Kleider."),
@@ -188,7 +189,7 @@ for at, text in LINES:
     print(f"{start:6.2f}–{end_prev:6.2f}  {text}")
 
 # Sprecher etwas wärmer/präsenter
-vo = hp(vo, 90); vo = vo / (np.max(np.abs(vo)) + 1e-9) * 0.9
+vo = polish(vo)
 
 # Ducking: Musik leiser, wenn gesprochen wird
 envv = np.abs(vo); win = int(SR * .25); k = np.ones(win) / win
