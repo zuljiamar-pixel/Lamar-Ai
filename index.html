@@ -305,6 +305,18 @@
       .ticker-track { animation: none; }
     }
 
+    /* Scroll-Effekte: Fortschrittslinie, Menü-Schatten, Parallax */
+    header { transition: box-shadow .3s ease; }
+    header.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) header.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.45); } }
+    :root[data-theme="dark"] header.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+    .scroll-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--fg); transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); pointer-events: none; }
+    html.anim .hero { overflow: hidden; }
+    html.anim .hero .wrap { transform: translateY(var(--hy, 0px)); opacity: var(--ho, 1); will-change: transform, opacity; }
+    html.anim .product .img img { translate: 0 var(--py, 0px); scale: 1.08; }
+    html.anim .ticker-track { translate: var(--tx, 0px) 0; }
+    @media (prefers-reduced-motion: reduce) { .scroll-bar { display: none; } }
+
     /* Bestellung / Kasse */
     button.btn { font-family: inherit; cursor: pointer; }
     #checkout {
@@ -1042,6 +1054,55 @@
         setTimeout(finish, 2000);
         intro.addEventListener("click", finish);
       } else ready();
+    })();
+
+    // ---------- Scroll-Effekte ----------
+    (function () {
+      const root = document.documentElement, header = document.querySelector("header");
+      const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const bar = document.createElement("div"); bar.className = "scroll-bar"; header.appendChild(bar);
+      const hero = document.querySelector(".hero .wrap");
+      const ticker = document.getElementById("ticker");
+      let ticking = false, lastY = window.scrollY, push = 0;
+      function update() {
+        ticking = false;
+        const y = window.scrollY, max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        bar.style.setProperty("--sp", Math.min(1, y / max).toFixed(4));
+        header.classList.toggle("scrolled", y > 8);
+        if (reduce || !root.classList.contains("anim")) return;
+        // Startbereich: bewegt sich langsamer und blendet sanft aus
+        if (hero) {
+          const h = hero.parentElement.offsetHeight || innerHeight;
+          const p = Math.min(1, Math.max(0, y / h));
+          hero.style.setProperty("--hy", (p * h * 0.18).toFixed(1) + "px");
+          hero.style.setProperty("--ho", (1 - p * 0.9).toFixed(3));
+        }
+        // Produktbilder: leichte Tiefenwirkung
+        document.querySelectorAll(".product:not([hidden]) .img img").forEach(img => {
+          const r = img.parentElement.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return;
+          const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          img.style.setProperty("--py", (c * -22).toFixed(1) + "px");
+        });
+        // Laufband: zieht beim Scrollen kurz mit
+        if (ticker) {
+          push = Math.max(-140, Math.min(140, push + (y - lastY) * -0.6));
+          ticker.style.setProperty("--tx", push.toFixed(1) + "px");
+          if (!relaxing) { relaxing = true; requestAnimationFrame(relax); }
+        }
+        lastY = y;
+      }
+      // Laufband-Schub langsam zurückfedern lassen (läuft nur, solange er sich bewegt)
+      let relaxing = false;
+      function relax() {
+        push *= 0.92;
+        if (Math.abs(push) < .2) { push = 0; relaxing = false; }
+        ticker.style.setProperty("--tx", push.toFixed(1) + "px");
+        if (relaxing) requestAnimationFrame(relax);
+      }
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener("resize", update);
+      update();
     })();
 
     // Handy-Menü
