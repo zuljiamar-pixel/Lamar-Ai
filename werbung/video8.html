@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Retail Shop LGLL – Werbevideo 8 (Dies oder Das?)</title>
+<style>
+  /* Werbevideo 8: „Dies oder Das?“ – geteilter Bildschirm, 4 Runden, Auflösung „Oder einfach beide“.
+     1080×1920, 27 s. Ton: audio_diesdas.py */
+  @font-face { font-family: "AN"; src: url(fonts/Anton-Regular.ttf); }
+  @font-face { font-family: "HG"; font-weight: 600; src: url(fonts/HankenGrotesk-600.ttf); }
+  @font-face { font-family: "SM"; font-weight: 700; src: url(fonts/SpaceMono-Bold.ttf); }
+  @font-face { font-family: "IS"; src: url(fonts/InstrumentSerif-Regular.ttf); }
+  @font-face { font-family: "ISI"; font-style: italic; src: url(fonts/InstrumentSerif-Italic.ttf); }
+  :root { --k: #0b0b0b; --w: #ffffff; --light: #efeee9; --r: #d52b1e; --emoji: "Noto Color Emoji"; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--k); font-family: "HG", var(--emoji), sans-serif; }
+  .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+  .an { font-family: "AN", Impact, sans-serif; text-transform: uppercase; line-height: .9; }
+  .sm { font-family: "SM", monospace; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+  .mask { overflow: hidden; display: block; padding-top: .12em; margin-top: -.12em; }
+  .mask > span { display: block; }
+
+  /* Intro */
+  #intro { background: var(--k); color: var(--w); }
+  #intro .w { position: absolute; left: 0; right: 0; text-align: center; font-size: 280px; }
+  #intro .w1 { top: 430px; } #intro .w3 { top: 990px; }
+  #intro .w2 { top: 700px; font-family: "ISI"; font-style: italic; text-transform: none; font-size: 230px; color: var(--r); line-height: 1; }
+  #intro .hint { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; font-size: 46px; }
+  #intro .hint span { display: inline-block; background: var(--w); color: var(--k); padding: 14px 28px 18px; border-radius: 18px; }
+
+  /* Runden */
+  .half { position: absolute; left: 0; right: 0; height: 960px; overflow: hidden; }
+  .half.top { top: 0; background: var(--light); color: var(--k); }
+  .half.bot { top: 960px; background: var(--k); color: var(--w); }
+  .half .ph { position: absolute; top: 120px; left: 60px; width: 560px; height: 700px; background: #ddd; box-shadow: 0 30px 60px rgba(0,0,0,.25); overflow: hidden; }
+  .half.bot .ph { top: 140px; }
+  .half .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .half .txt { position: absolute; left: 660px; right: 110px; top: 330px; display: grid; gap: 16px; }
+  .half.bot .txt { top: 350px; }
+  .half .chip { justify-self: start; font-size: 24px; padding: 8px 14px; border: 3px solid currentColor; }
+  .half .nm { font-family: "IS"; font-size: 64px; line-height: 1.02; }
+  .half .pr { font-size: 96px; }
+  .vs { position: absolute; left: 50%; top: 960px; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; z-index: 8;
+        background: var(--r); color: var(--w); display: grid; place-items: center; box-shadow: 0 20px 50px rgba(0,0,0,.35); font-family: "AN"; font-size: 70px; }
+  .dim { position: absolute; inset: 0; background: rgba(11,11,11,.62); z-index: 7; opacity: 0; }
+  .both { position: absolute; left: 50%; top: 960px; z-index: 9; transform-origin: 50% 50%; white-space: nowrap; text-align: center; opacity: 0;
+          background: var(--w); color: var(--k); padding: 34px 54px 30px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .both .k { font-size: 30px; display: block; margin-bottom: 8px; }
+  .both .t { font-family: "ISI"; font-style: italic; font-size: 76px; line-height: 1; display: block; }
+  .both .v { font-size: 200px; color: var(--r); display: block; margin-top: 6px; }
+  .rd { position: absolute; top: 60px; left: 60px; z-index: 6; font-size: 24px; color: var(--k); }
+
+  /* Schluss */
+  #outro { background: var(--k); color: var(--w); }
+  #outro .a { position: absolute; left: 0; right: 0; text-align: center; }
+  #outro .a1 { top: 330px; font-family: "IS"; font-size: 130px; line-height: 1; }
+  #outro .a2 { top: 500px; font-size: 190px; color: var(--r); white-space: nowrap; }
+  #outro .url { position: absolute; left: 50%; top: 820px; transform: translateX(-50%); background: var(--w); color: var(--k); font-weight: 600; font-size: 74px; padding: 22px 44px 28px; white-space: nowrap; }
+  #outro .chips { position: absolute; left: 0; right: 0; top: 1030px; display: flex; justify-content: center; gap: 16px; }
+  #outro .chips span { font-size: 28px; border: 3px solid var(--w); padding: 14px 22px; }
+  #outro .chips span.red { background: var(--r); border-color: var(--r); }
+  #outro .ask { position: absolute; left: 0; right: 0; top: 1230px; text-align: center; font-size: 50px; }
+  #outro .ask span { display: inline-block; background: var(--w); color: var(--k); padding: 16px 30px 20px; border-radius: 18px; }
+  #fade { position: absolute; inset: 0; background: var(--k); opacity: 0; z-index: 90; }
+</style>
+</head>
+<body>
+
+<section class="scene" id="intro">
+  <div class="w w1 an"><span class="mask"><span>Dies</span></span></div>
+  <div class="w w2"><span class="mask"><span>oder</span></span></div>
+  <div class="w w3 an"><span class="mask"><span>Das?</span></span></div>
+  <div class="hint" id="hint"><span>Schreib's in die Kommentare 👇</span></div>
+</section>
+
+<div id="rounds"></div>
+
+<section class="scene" id="outro">
+  <div class="a a1"><span class="mask"><span>Warum wählen?</span></span></div>
+  <div class="a a2 an"><span class="mask"><span>Nimm beide.</span></span></div>
+  <div class="url" id="url">retailshoplgll.ch</div>
+  <div class="chips sm" id="chips"><span>Ab CHF 5.–</span><span class="red">Nur Schweiz</span><span>Nur TWINT</span></div>
+  <div class="ask" id="ask"><span>Was nimmst du? Oben oder unten? 👇</span></div>
+</section>
+<div id="fade"></div>
+
+<script>
+  const FPS = 30, DURATION = 27;
+  const B = "../website/bilder/";
+  const RUNDEN = [
+    [{ n: "Camo-Shirt „Hello“", p: 18, img: "camo-shirt-lila.jpg" },        { n: "Rugby-Polo „Rich Soul“", p: 15, img: "rugby-polo-creme.jpg" }],
+    [{ n: "Sneaker „Street“",   p: 30, img: "sneaker-bunt.jpg" },           { n: "Skate-Sneaker „Rope“",   p: 35, img: "skate-sneaker-schwarz.jpg" }],
+    [{ n: "Cap „LA Rose“",      p: 8,  img: "cap-la-rose-schwarz.jpg" },    { n: "Beanie „Graffiti“",      p: 5,  img: "muetze-graffiti.jpg" }],
+    [{ n: "Jogginghose „Flower“ (Kids)", p: 15, img: "jogginghose-flower-hellgrau.jpg" }, { n: "Hose „Extraordinary“ (Kids)", p: 10, img: "hose-extraordinary-kinder.jpg" }],
+  ];
+  const R0 = 2.8, RD = 4.6, T_OUT = R0 + RUNDEN.length * RD;   // 21.2
+
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const eOut = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  const eInOut = x => x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2;
+  const eBack = x => { const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const half = (it, cls, lab) => `<div class="half ${cls}"><div class="ph"><img src="${B + it.img}" alt=""></div>
+      <div class="txt"><span class="chip sm">${lab}</span><span class="nm">${it.n}</span><span class="pr an">CHF ${it.p}.–</span></div></div>`;
+  $("#rounds").innerHTML = RUNDEN.map((r, i) => `
+    <section class="scene" id="r${i}">
+      ${half(r[0], "top", "Oben")}${half(r[1], "bot", "Unten")}
+      <div class="rd sm">Runde ${i + 1} / ${RUNDEN.length}</div>
+      <div class="dim"></div>
+      <div class="vs">ODER?</div>
+      <div class="both an"><span class="k sm">Oder einfach</span><span class="t">beide</span><span class="v">CHF ${r[0].p + r[1].p}.–</span></div>
+    </section>`).join("");
+
+  const ORDER = ["intro", ...RUNDEN.map((_, i) => "r" + i), "outro"];
+  const START = { intro: 0, outro: T_OUT }; RUNDEN.forEach((_, i) => START["r" + i] = R0 + i * RD);
+
+  function render(t) {
+    ORDER.forEach((id, i) => {
+      const el = document.getElementById(id), a = START[id], nb = ORDER[i + 1] ? START[ORDER[i + 1]] : 99;
+      const vis = t >= a - .35 && t < nb + .02;
+      el.style.display = vis ? "block" : "none"; if (!vis) return;
+      el.style.zIndex = i + 1;
+      const p = i === 0 ? 1 : eInOut(seg(t, a - .35, a));
+      el.style.clipPath = `circle(${(p * 120).toFixed(2)}% at 50% 50%)`;
+    });
+
+    // Intro
+    $$("#intro .mask > span").forEach((s, i) => {
+      const p = seg(t, .12 + i * .28, .6 + i * .28);
+      s.style.transform = `translateY(${((1 - eOut(p)) * 110).toFixed(2)}%) rotate(${i === 1 ? ((1 - eOut(p)) * -8 + Math.sin(t * 3) * 2).toFixed(2) : 0}deg)`;
+    });
+    const h = seg(t, 1.1, 1.5);
+    $("#hint").style.opacity = h; $("#hint").style.transform = `scale(${(h === 0 ? .6 : .6 + .4 * eBack(h)).toFixed(3)})`;
+
+    // Runden
+    RUNDEN.forEach((r, i) => {
+      const a = R0 + i * RD, el = document.getElementById("r" + i);
+      const top = $(".half.top", el), bot = $(".half.bot", el);
+      const ti = eOut(seg(t, a - .1, a + .5)), bi = eOut(seg(t, a + .05, a + .65));
+      top.style.transform = `translateX(${((1 - ti) * -1080).toFixed(1)}px)`;
+      bot.style.transform = `translateX(${((1 - bi) * 1080).toFixed(1)}px)`;
+      $$(".ph img", el).forEach((im, k) => { im.style.transform = `scale(${(1.12 - .1 * seg(t, a, a + RD)).toFixed(4)})`; });
+      $$(".txt", el).forEach((tx, k) => {
+        const p = seg(t, a + .35 + k * .15, a + .8 + k * .15);
+        tx.style.opacity = p; tx.style.transform = `translateY(${((1 - eOut(p)) * 40).toFixed(1)}px)`;
+      });
+      // ODER?-Knopf: springt rein, pulsiert, dreht weg
+      const vin = seg(t, a + .55, a + .9), vout = seg(t, a + 2.35, a + 2.6);
+      const pulse = 1 + .06 * Math.sin((t - a) * 9) * (1 - vout);
+      $(".vs", el).style.transform = `scale(${((vin === 0 ? 0 : eBack(vin)) * pulse * (1 - eInOut(vout))).toFixed(3)}) rotate(${(-10 + vout * 180).toFixed(1)}deg)`;
+      // Auflösung „Oder einfach beide“
+      $(".dim", el).style.opacity = eOut(seg(t, a + 2.45, a + 2.8)).toFixed(3);
+      const b = seg(t, a + 2.5, a + 2.85);
+      const bo = $(".both", el);
+      bo.style.opacity = b > 0 ? 1 : 0;
+      bo.style.transform = `translate(-50%, -50%) scale(${(b === 0 ? 1.8 : 1.8 - .8 * eOut(b)).toFixed(3)}) rotate(${(-4 + 4 * (1 - eOut(b))).toFixed(2)}deg)`;
+      $(".rd", el).style.opacity = eOut(seg(t, a + .2, a + .6));
+    });
+
+    // Schluss
+    $$("#outro .mask > span").forEach((s, i) => { s.style.transform = `translateY(${((1 - eOut(seg(t, T_OUT + .1 + i * .3, T_OUT + .7 + i * .3))) * 110).toFixed(2)}%)`; });
+    const u = seg(t, T_OUT + .8, T_OUT + 1.25);
+    $("#url").style.opacity = u > 0 ? 1 : 0;
+    $("#url").style.transform = `translateX(-50%) scale(${(u === 0 ? .6 : .6 + .4 * eBack(u)).toFixed(3)})`;
+    $$("#chips span").forEach((c, i) => { const q = seg(t, T_OUT + 1.05 + i * .12, T_OUT + 1.45 + i * .12); c.style.opacity = q; c.style.transform = `translateY(${((1 - eOut(q)) * 24).toFixed(1)}px)`; });
+    const ak = seg(t, T_OUT + 1.6, T_OUT + 2.0);
+    $("#ask").style.opacity = ak; $("#ask").style.transform = `scale(${(ak === 0 ? .6 : .6 + .4 * eBack(ak)).toFixed(3)})`;
+    $("#fade").style.opacity = eInOut(seg(t, DURATION - .45, DURATION - .02)).toFixed(3);
+  }
+
+  window.render = render; window.FPS = FPS; window.DURATION = DURATION;
+  window.ready = Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })),
+  ]).then(() => Promise.all(["AN", "HG", "SM", "IS", "ISI"].map(f => document.fonts.load(`80px ${f}`)))).then(() => render(0));
+</script>
+</body>
+</html>
