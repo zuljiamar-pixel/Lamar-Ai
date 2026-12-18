@@ -1,6 +1,6 @@
 """Ton für „Dies oder Das?“ (video8.html): Sprecher (Piper, offline), fröhlicher House-Beat, Pop- und Kassen-Effekte.
-Aufruf: python audio_diesdas.py <piper-modell.onnx> <ausgabe.wav>"""
-import sys, wave, io
+Aufruf: python audio_diesdas.py <piper-modell.onnx> <ausgabe.wav> [video8_subs.js]"""
+import sys, wave, io, json
 import numpy as np
 from scipy.signal import lfilter, butter
 from piper import PiperVoice
@@ -109,27 +109,39 @@ place(fx, pop(800), T_OUT + .85)
 for k in range(3): place(fx, tick(), T_OUT + 1.1 + k * .12)
 place(fx, pop(1000), T_OUT + 1.65, .8)
 
-# Sprecher
+# Sprecher – jede Zeile wird Satz für Satz erzeugt, damit die Untertitel genau mitlaufen.
+# (Zeitpunkt, gesprochener Text, Untertitel pro Satz; *Wort* = rot hervorgehoben)
 voice = PiperVoice.load(sys.argv[1])
 cfg = SynthesisConfig(speaker_id=SPEAKER_ID, length_scale=LENGTH_SCALE, noise_scale=0.667, noise_w_scale=0.8)
-LINES = [(0.3, "Dies oder das? Schreib's in die Kommentare!")]
-for i, (q, ans) in enumerate([("Camo-Shirt oder Polo?", "Oder beide: dreiunddreissig Franken."),
-                              ("Bunte Sniker oder Skeit-Schuhe?", "Beide: fünfundsechzig Franken."),
-                              ("Cap oder Mütze?", "Beide: nur dreizehn Franken!"),
-                              ("Und für Kids: welche Hose?", "Beide: fünfundzwanzig Franken.")]):
-    LINES += [(R0 + i * RD + .3, q), (R0 + i * RD + 2.55, ans)]
-LINES += [(T_OUT + .3, "Warum wählen? Nimm einfach beide."), (T_OUT + 2.4, "Rieteel Schopp, L G L L, Punkt C H.")]
-vo = np.zeros(N); prev = 0
-for at, text in LINES:
-    bio = io.BytesIO()
-    with wave.open(bio, "wb") as wf: voice.synthesize_wav(text, wf, syn_config=cfg)
-    bio.seek(0)
-    with wave.open(bio, "rb") as wf:
-        sr = wf.getframerate(); x = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-    x = np.interp(np.arange(0, len(x), sr / SR), np.arange(len(x)), x)
-    nz = np.nonzero(np.abs(x) > .01)[0]; x = x[max(0, nz[0] - 200):nz[-1] + 2000]
+LINES = [(0.3, "Dies oder das? Schreib's in die Kommentare!", ["Dies oder das?", "Schreib's in die *Kommentare*!"])]
+for i, (q, qs, ans, ans_s) in enumerate([
+        ("Camo-Shirt oder Polo?", "Camo-Shirt *oder* Polo?", "Oder beide: dreiunddreissig Franken.", "Oder beide: *33 Franken*."),
+        ("Bunte Sniker oder Skeit-Schuhe?", "Bunte Sneaker *oder* Skate-Schuhe?", "Beide: fünfundsechzig Franken.", "Beide: *65 Franken*."),
+        ("Cap oder Mütze?", "Cap *oder* Mütze?", "Beide: nur dreizehn Franken!", "Beide: nur *13 Franken*!"),
+        ("Und für Kids: welche Hose?", "Und für Kids: *welche* Hose?", "Beide: fünfundzwanzig Franken.", "Beide: *25 Franken*.")]):
+    LINES += [(R0 + i * RD + .3, q, [qs]), (R0 + i * RD + 2.55, ans, [ans_s])]
+LINES += [(T_OUT + .3, "Warum wählen? Nimm einfach beide.", ["Warum wählen?", "Nimm einfach *beide*."]),
+          (T_OUT + 2.4, "Rieteel Schopp, L G L L, Punkt C H.", ["*retailshoplgll.ch*"])]
+vo = np.zeros(N); prev = 0; SUBS = []
+for at, text, shows in LINES:
+    chunks = list(voice.synthesize(text, cfg))
+    assert len(chunks) == len(shows), (text, len(chunks))
+    parts, marks, pos = [], [], 0
+    for c in chunks:
+        a = c.audio_float_array.astype(np.float32)
+        a = np.interp(np.arange(0, len(a), c.sample_rate / SR), np.arange(len(a)), a)
+        nz = np.nonzero(np.abs(a) > .01)[0]
+        marks.append((pos + nz[0], pos + nz[-1])); parts.append(a); pos += len(a)
+    x = np.concatenate(parts); t0 = max(0, marks[0][0] - 200)
+    x = x[t0:marks[-1][1] + 2000]
     start = max(at, prev + .1); place(vo, x, start); prev = start + len(x) / SR
+    for (m0, m1), show in zip(marks, shows):
+        SUBS.append([round(start + (m0 - t0) / SR, 3), round(start + (m1 - t0) / SR, 3), show])
     print(f"{start:6.2f}–{prev:6.2f}  {text}")
+if len(sys.argv) > 3:   # Untertitel-Zeiten für video8.html
+    with open(sys.argv[3], "w", encoding="utf-8") as f:
+        f.write("// Automatisch erzeugt von audio_diesdas.py: [Start, Ende, Text]\nwindow.SUBS = [\n  "
+                + ",\n  ".join(json.dumps(r, ensure_ascii=False) for r in SUBS) + "\n];\n")
 vo = polish(vo)
 
 ev = np.convolve(np.abs(vo), np.ones(int(SR * .25)) / int(SR * .25), mode="same")
